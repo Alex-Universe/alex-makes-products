@@ -28,6 +28,6 @@ HTML principal y enlaces presentes en archivos locales. Sitemap local incluye la
 
 ## Publicación y medición
 
-Antes de publicar: configurar el secreto y campos necesarios, verificar la deduplicación concurrente, las pantallas y la medición en preview, y obtener autorización. Ver `airtable.md` y `entrega-en-curso.md`. No se encontró CV autorizado para descarga ni fecha de salida verificada de Ticmas.
+Antes de publicar: configurar el secreto y campos necesarios, verificar la deduplicación concurrente, las pantallas y la medición en preview, y obtener autorización. Ver `airtable.md` y `entrega-en-curso.md`. No se encontró CV autorizado para descarga; el perfil usa ago. 2025 — dic. 2026 para Ticmas según el dato recibido.
 
 Después de publicar: comprobar las tres rutas, canonicals, robots, sitemap y cabeceras, y ejecutar el protocolo exacto de `linea-base.md`. Repetir 14 días después de la primera medición. La presencia en ChatGPT Search es un resultado a medir, no una garantía. Si Clarity permite segmentar sesiones de entrada por home, calcular consultas confirmadas / sesiones de entrada por home; de lo contrario registrar la limitación.
