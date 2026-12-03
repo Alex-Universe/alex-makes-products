@@ -8,3 +8,4 @@
 
 - Consultar el proceso de entrada y los estándares en `docs/entrada.md` y `docs/estandares.md`. Registrar versión y commits según `docs/versionado.md`.
 - Antes de cambiar el diseño, leer `docs/componentes-y-estilos.md` y reutilizar los componentes y la identidad existentes; actualizar el catálogo al cambiar patrones.
+- Registrar evidencias y pendientes de cada fase en `docs/verificacion.md` y mantener actualizados los conocimientos de integración en `docs/airtable.md`.
