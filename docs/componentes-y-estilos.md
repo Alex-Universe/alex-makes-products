@@ -38,3 +38,13 @@ Fuente de verdad práctica para modificar el sitio. Antes de diseñar una secci�
 - Las cards de experiencia laboral no llevan ilustraciones salvo que el caso se presente explícitamente como proyecto visual. La trayectoria se entiende por cargo, fechas, contexto y logros.
 - No combinar una ilustración con una foto de persona en el mismo componente. `bio-profile` usa la foto como único recurso visual principal.
 - No apilar varias ilustraciones en una card. Si hay más de un estado relevante, llevarlos a una sección de proceso o a una ayuda independiente.
+
+## Navegación de experiencia
+
+- En desktop, `#work` usa un panel sticky: el scroll vertical avanza por las cards horizontalmente y la barra indica `Experiencia n de 5`.
+- En mobile, las cards se recorren con swipe horizontal; la barra de progreso comunica la posición y no se superponen flechas sobre el contenido.
+- El panel debe conservar lectura completa, foco de teclado y una salida natural hacia la sección siguiente.
+- La capa Three.js de `#work` es ambiental: no contiene texto ni información indispensable, se oculta con `prefers-reduced-motion` y no debe competir con las cards.
+## Biblioteca visual
+
+Las ilustraciones de apoyo no se muestran dentro de servicios, casos ni experiencias laborales. La página `/recursos.html` funciona como catálogo para revisar el pack, el hero y el GIF de metodología. En las páginas públicas se conserva sólo el arte específico del hero y el GIF de metodología; el resto queda fuera del flujo de lectura.

@@ -1,6 +1,17 @@
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#main-nav');
 
+document.querySelectorAll('.site-footer').forEach((footer) => {
+  if (!footer.querySelector('[data-resource-library-link]')) {
+    const link = document.createElement('a');
+    link.href = '/recursos.html';
+    link.textContent = 'Biblioteca visual';
+    link.dataset.resourceLibraryLink = 'true';
+    link.className = 'footer-resource-link';
+    footer.append(link);
+  }
+});
+
 menu?.addEventListener('click', () => {
   const isOpen = navigation.classList.toggle('open');
   menu.setAttribute('aria-expanded', String(isOpen));
@@ -69,6 +80,36 @@ const mountHorizontalSlider = (track, label) => {
 mountHorizontalSlider(document.querySelector('.case-grid--experience'), 'experiencias');
 mountHorizontalSlider(document.querySelector('.service-grid:not(.commercial-services)'), 'servicios');
 mountHorizontalSlider(document.querySelector('.approach-carousel ol'), 'pasos de la metodología');
+
+const experienceSection = document.querySelector('#work');
+const experienceTrack = document.querySelector('#work .case-grid--experience');
+const experienceShell = document.querySelector('#work .slider-shell');
+if (experienceSection && experienceTrack && experienceShell) {
+  experienceSection.classList.add('experience-scroll');
+  const progress = document.createElement('div');
+  progress.className = 'experience-progress';
+  progress.setAttribute('aria-label', 'Progreso de experiencias');
+  progress.innerHTML = '<span class="experience-progress-label">Experiencia 1 de 5</span><span class="experience-progress-track"><span class="experience-progress-bar"></span></span>';
+  experienceShell.append(progress);
+  const label = progress.querySelector('.experience-progress-label');
+  const bar = progress.querySelector('.experience-progress-bar');
+  const updateExperienceProgress = () => {
+    const max = Math.max(0, experienceTrack.scrollWidth - experienceTrack.clientWidth);
+    let ratio = max ? experienceTrack.scrollLeft / max : 0;
+    if (matchMedia('(min-width: 1024px)').matches) {
+      const rect = experienceSection.getBoundingClientRect();
+      ratio = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / Math.max(1, experienceSection.offsetHeight - window.innerHeight)));
+      experienceTrack.scrollLeft = ratio * max;
+    }
+    const current = Math.min(5, Math.max(1, Math.round(ratio * 4) + 1));
+    label.textContent = `Experiencia ${current} de 5`;
+    bar.style.width = `${ratio * 100}%`;
+  };
+  experienceTrack.addEventListener('scroll', updateExperienceProgress, { passive: true });
+  window.addEventListener('scroll', updateExperienceProgress, { passive: true });
+  window.addEventListener('resize', updateExperienceProgress);
+  updateExperienceProgress();
+}
 
 const track = name => { if (typeof window.clarity === 'function') window.clarity('event', name); };
 document.querySelectorAll('a[href$="#contact"]').forEach(link => link.addEventListener('click', () => track('contact_click')));
