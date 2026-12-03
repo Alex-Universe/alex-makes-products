@@ -69,56 +69,50 @@ const mountHorizontalSlider = (track, label) => {
 mountHorizontalSlider(document.querySelector('.case-grid--experience'), 'experiencias');
 mountHorizontalSlider(document.querySelector('.service-grid:not(.commercial-services)'), 'servicios');
 mountHorizontalSlider(document.querySelector('.approach-carousel ol'), 'pasos de la metodología');
-function validateContactForm(form) {
-  const values = Object.fromEntries(new FormData(form));
-  const fields = ['name', 'email', 'message'];
-  const firstEmpty = fields.find((name) => !values[name]?.trim());
-  if (firstEmpty) return { valid: false, field: firstEmpty, message: 'Completá los campos obligatorios.' };
-  if (!form.elements.email.validity.valid) return { valid: false, field: 'email', message: 'Revisá el formato del email.' };
-  const whatsapp = values.whatsapp?.trim() ? `${values.countryCode} ${values.whatsapp.trim()}` : '';
-  delete values.countryCode;
-  return { valid: true, values: { ...values, name: values.name.trim(), email: values.email.trim(), message: values.message.trim(), whatsapp } };
-}
 
-function setContactState(container, state, message = '') {
-  const form = container.querySelector('form');
+const track = name => { if (typeof window.clarity === 'function') window.clarity('event', name); };
+document.querySelectorAll('a[href$="#contact"]').forEach(link => link.addEventListener('click', () => track('contact_click')));
+document.querySelectorAll('[data-contact-flow]').forEach(container => {
+  const form = container.querySelector('.contact-form');
   const success = container.querySelector('[data-contact-success]');
   const status = container.querySelector('[data-form-status]');
-  container.dataset.contactState = state;
-  if (status) status.textContent = message;
-  if (form) form.hidden = state === 'success';
-  if (success) success.hidden = state !== 'success';
-}
-
-async function submitLead(values, endpoint = '/api/contact') {
-  const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) });
-  if (!response.ok) throw new Error('Contact request failed');
-  return response.json();
-}
-
-function mountContactFlow(container, { endpoint = '/api/contact' } = {}) {
-  const form = container.querySelector('form');
-  const submit = form?.querySelector('[type="submit"]');
-  if (!form || !submit) return;
-  form.addEventListener('submit', async (event) => {
+  const submit = form.querySelector('[type="submit"]');
+  const details = container.querySelector('[data-details-form]');
+  let started = false, saved = null, inFlight = false;
+  let requestId = sessionStorage.getItem('contact-request-id') || crypto.randomUUID();
+  sessionStorage.setItem('contact-request-id', requestId);
+  form.addEventListener('input', () => { if (!started) { started = true; track('contact_started'); } });
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    const result = validateContactForm(form);
-    if (!result.valid) {
-      setContactState(container, 'error', result.message);
-      form.elements[result.field].focus();
-      return;
-    }
-    submit.disabled = true;
-    setContactState(container, 'loading', 'Enviando consulta…');
+    if (inFlight) return;
+    if (!form.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(form));
+    if (!values.name.trim() || !values.message.trim()) { status.textContent = 'Completá los campos obligatorios.'; return; }
+    inFlight = true; submit.disabled = true; status.textContent = 'Enviando consulta…';
     try {
-      await submitLead(result.values, endpoint);
-      form.reset();
-      setContactState(container, 'success');
-      container.querySelector('[data-contact-success]')?.focus();
-    } catch {
-      setContactState(container, 'error', navigator.onLine ? 'No pudimos enviar tu consulta. Tus datos siguen acá; probá de nuevo.' : 'No pudimos enviar tu consulta. Tus datos siguen acá; probá de nuevo.');
-    } finally { submit.disabled = false; }
+      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, requestId }) });
+      if (!response.ok) throw new Error('save failed');
+      const result = await response.json();
+      if (!result.ok || !result.recordId || !result.proof) throw new Error('invalid response');
+      saved = result;
+      sessionStorage.removeItem('contact-request-id');
+      track('lead_saved');
+      form.hidden = true; success.hidden = false; success.focus();
+    } catch { status.textContent = 'No pudimos enviar tu consulta. Tus datos siguen acá; probá de nuevo.'; }
+    finally { inFlight = false; submit.disabled = false; }
   });
-}
-
-document.querySelectorAll('[data-contact-flow]').forEach((container) => mountContactFlow(container));
+  container.querySelector('[data-add-details]').addEventListener('click', () => { container.querySelector('[data-details-choice]').hidden = true; details.hidden = false; details.elements.scope.focus(); });
+  container.querySelectorAll('[data-skip-details]').forEach(button => button.addEventListener('click', () => { details.hidden = true; container.querySelector('[data-details-choice]').hidden = true; }));
+  details.addEventListener('submit', async event => {
+    event.preventDefault(); if (!saved) return;
+    const button = details.querySelector('[type="submit"]'); if (button.disabled) return;
+    button.disabled = true;
+    const note = details.querySelector('[data-details-status]'); note.textContent = 'Guardando detalles…';
+    try {
+      const response = await fetch('/api/contact', { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ ...Object.fromEntries(new FormData(details)), recordId:saved.recordId, proof:saved.proof }) });
+      if (!response.ok) throw new Error('save failed');
+      note.textContent = 'Detalles guardados.'; button.hidden = true;
+    } catch { note.textContent = 'No pudimos guardar los detalles. Tu consulta ya está guardada; podés intentar de nuevo u omitir este paso.'; }
+    finally { button.disabled = false; }
+  });
+});
