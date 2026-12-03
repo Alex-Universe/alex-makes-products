@@ -4,3 +4,5 @@
 
 - Rama: web-comercial-y-proceso. Los commits se consultan con git log --oneline.
 - Línea base y proceso de entrada documentados.
+- Primera versión de home comercial y perfil profesional.
+- Sitemap actualizado y ajustes iniciales del formulario.

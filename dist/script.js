@@ -23,49 +23,53 @@ document.querySelectorAll('.country-select').forEach((container) => {
   updateCountryFlag();
 });
 
-const mountHorizontalSlider = (slider, previous, next) => {
-  if (!slider || !previous || !next) return;
+const mountHorizontalSlider = (track, label) => {
+  if (!track) return;
+  const shell = document.createElement('div');
+  shell.className = 'slider-shell';
+  track.before(shell);
+  shell.append(track);
+  track.classList.add('slider-track');
+  track.tabIndex = 0;
+  const makeButton = (direction, text) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `slider-arrow slider-arrow--${direction}`;
+    button.setAttribute('aria-label', `${text} ${label}`);
+    button.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${direction === 'previous' ? 'chevron_left' : 'chevron_right'}</span>`;
+    shell.append(button);
+    return button;
+  };
+  const previous = makeButton('previous', 'Ver anteriores:');
+  const next = makeButton('next', 'Ver siguientes:');
   const updateControls = () => {
-    const hasOverflow = slider.scrollWidth > slider.clientWidth + 1;
-    previous.disabled = !hasOverflow;
-    next.disabled = !hasOverflow;
+    const hasOverflow = track.scrollWidth > track.clientWidth + 1;
+    previous.hidden = next.hidden = !hasOverflow;
   };
   const move = (direction) => {
-    const maxScroll = slider.scrollWidth - slider.clientWidth;
-    const startOffset = Number.parseFloat(getComputedStyle(slider).paddingLeft) || 0;
-    if (direction > 0 && slider.scrollLeft >= maxScroll - 1) {
-      slider.scrollTo({ left: 0, behavior: 'smooth' });
-      return;
-    }
-    if (direction < 0 && slider.scrollLeft <= startOffset + 1) {
-      slider.scrollTo({ left: maxScroll, behavior: 'smooth' });
-      return;
-    }
-    slider.scrollBy({ left: direction * Math.min(390, slider.clientWidth), behavior: 'smooth' });
+    const max = track.scrollWidth - track.clientWidth;
+    const step = track.firstElementChild?.getBoundingClientRect().width || track.clientWidth;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const target = direction > 0 && track.scrollLeft >= max - 2 ? 0
+      : direction < 0 && track.scrollLeft <= 2 ? max
+      : Math.max(0, Math.min(max, track.scrollLeft + direction * (step + gap)));
+    track.scrollTo({ left: target, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  slider.addEventListener('scroll', updateControls, { passive: true });
-  window.addEventListener('resize', updateControls);
+  track.addEventListener('keydown', (event) => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  new ResizeObserver(updateControls).observe(track);
   updateControls();
 };
 
-mountHorizontalSlider(
-  document.querySelector('.case-grid--experience'),
-  document.querySelector('[data-experience-previous]'),
-  document.querySelector('[data-experience-next]'),
-);
-mountHorizontalSlider(
-  document.querySelector('.service-grid'),
-  document.querySelector('[data-service-previous]'),
-  document.querySelector('[data-service-next]'),
-);
-mountHorizontalSlider(
-  document.querySelector('.approach-carousel ol'),
-  document.querySelector('[data-approach-previous]'),
-  document.querySelector('[data-approach-next]'),
-);
-export function validateContactForm(form) {
+mountHorizontalSlider(document.querySelector('.case-grid--experience'), 'experiencias');
+mountHorizontalSlider(document.querySelector('.service-grid'), 'servicios');
+mountHorizontalSlider(document.querySelector('.approach-carousel ol'), 'pasos de la metodología');
+function validateContactForm(form) {
   const values = Object.fromEntries(new FormData(form));
   const fields = ['name', 'email', 'message'];
   const firstEmpty = fields.find((name) => !values[name]?.trim());
@@ -76,7 +80,7 @@ export function validateContactForm(form) {
   return { valid: true, values: { ...values, name: values.name.trim(), email: values.email.trim(), message: values.message.trim(), whatsapp } };
 }
 
-export function setContactState(container, state, message = '') {
+function setContactState(container, state, message = '') {
   const form = container.querySelector('form');
   const success = container.querySelector('[data-contact-success]');
   const status = container.querySelector('[data-form-status]');
@@ -86,13 +90,13 @@ export function setContactState(container, state, message = '') {
   if (success) success.hidden = state !== 'success';
 }
 
-export async function submitLead(values, endpoint = '/api/contact') {
+async function submitLead(values, endpoint = '/api/contact') {
   const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) });
   if (!response.ok) throw new Error('Contact request failed');
   return response.json();
 }
 
-export function mountContactFlow(container, { endpoint = '/api/contact' } = {}) {
+function mountContactFlow(container, { endpoint = '/api/contact' } = {}) {
   const form = container.querySelector('form');
   const submit = form?.querySelector('[type="submit"]');
   if (!form || !submit) return;
@@ -112,7 +116,7 @@ export function mountContactFlow(container, { endpoint = '/api/contact' } = {}) 
       setContactState(container, 'success');
       container.querySelector('[data-contact-success]')?.focus();
     } catch {
-      setContactState(container, 'error', navigator.onLine ? 'No pudimos guardar tu consulta. Intentá nuevamente en unos minutos.' : 'Revisá tu conexión e intentá nuevamente.');
+      setContactState(container, 'error', navigator.onLine ? 'No pudimos enviar tu consulta. Tus datos siguen acá; probá de nuevo.' : 'No pudimos enviar tu consulta. Tus datos siguen acá; probá de nuevo.');
     } finally { submit.disabled = false; }
   });
 }
