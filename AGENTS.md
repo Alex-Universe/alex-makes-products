@@ -7,3 +7,4 @@
 - Los tags de un mismo grupo deben mantener la misma altura y el texto centrado verticalmente, también cuando se ajusten en varias filas.
 
 - Consultar el proceso de entrada y los estándares en `docs/entrada.md` y `docs/estandares.md`. Registrar versión y commits según `docs/versionado.md`.
+- Antes de cambiar el diseño, leer `docs/componentes-y-estilos.md` y reutilizar los componentes y la identidad existentes; actualizar el catálogo al cambiar patrones.

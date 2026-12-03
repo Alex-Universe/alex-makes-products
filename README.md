@@ -23,20 +23,12 @@ Actualizá el contenido en `dist/index.html` y los estilos en `dist/styles.css`.
 - Se incorporó Microsoft Clarity para analizar el uso del sitio con el identificador de seguimiento provisto.
 - Se excluyen los archivos `.env` y `.env.*` de los despliegues para proteger credenciales locales.
 
-## Criterios editoriales y de diseño
+## Diseño y operación
 
-- Las experiencias se redactan en primera persona plural para reconocer el trabajo del equipo y el aporte propio.
-- Los logros deben reflejar el alcance real de cada rol: Digital House se presenta desde research y experiencia de aprendizaje, sin atribuirle IA ni no-code; en Despegar se aclara el trabajo como Product Analyst acompañando al PM.
-- Las secciones y el navbar mantienen el mismo orden: Sobre mí, Servicios, Experiencia, Metodología y Contacto. La sección de servicios conserva el encabezado “En qué puedo ayudar”; los iconos del navbar van sobre el texto y miden 16 px.
-- Los carruseles con controles de escritorio deben mostrar un siguiente elemento y permitir un desplazamiento perceptible. En mobile se recorren con gesto horizontal, sin controles manuales visibles.
-- En dispositivos móviles, las tarjetas de servicios deben conservar un espacio interno lateral compacto y dejar visible parte de la siguiente tarjeta para sugerir el desplazamiento horizontal.
-- Los servicios se presentan en cinco líneas respaldadas por la experiencia real: estrategia de producto, gestión de producto digital, prototipos y validación, IA y automatización, e integraciones. Los encabezados de las tarjetas se mantienen en dos líneas y conectan cada servicio con su ganancia para el negocio; las descripciones detallan el alcance.
-- Mantener título, descripción, URL canónica, metadatos Open Graph y datos estructurados coherentes con el perfil y las ofertas reales; el contenido visible se redacta en español latino y el SEO puede incluir cargos y búsquedas habituales en inglés sin acumular palabras clave.
-- Se evitan separadores lineales entre secciones; el espacio y la agrupación visual organizan el contenido, conservando los bordes de las tarjetas.
-- El archivo `googlea455668b8570b585.html` debe permanecer en la raíz pública después de verificar la propiedad en Search Console; no renombrarlo ni retirarlo.
-- La ruta de verificación de Search Console debe responder directamente, sin redirección; mantener `cleanUrls` desactivado mientras se use ese archivo.
-- La tipografía y el hero deben conservar legibilidad en mobile, sin desbordamientos.
+Consultar [componentes y estilos](docs/componentes-y-estilos.md), [estándares](docs/estandares.md), [entrada de trabajo](docs/entrada.md), [Airtable](docs/airtable.md), [versionado](docs/versionado.md) y [cambios](CHANGELOG.md).
 
-## Proceso de trabajo y versiones
+La verificación de Search Console debe permanecer en la raíz pública, sin redirección; mantener cleanUrls desactivado. No inventar fechas ni resultados.
 
-Consultá [entrada de trabajo](docs/entrada.md), [estándares](docs/estandares.md), [versionado](docs/versionado.md) y [cambios](CHANGELOG.md). La vista local se inicia con `npm run dev` y se abre en http://127.0.0.1:3000/. Esta vista estática no envía formularios a Airtable.
+## Desarrollo local
+
+Ejecutá `npm run dev` y abrí http://127.0.0.1:3000/. El formulario local utiliza una simulación en memoria y no envía datos a Airtable. Ejecutá `npm test` para las pruebas de la API.
