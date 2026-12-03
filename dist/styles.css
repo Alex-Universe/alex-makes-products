@@ -212,3 +212,8 @@ main{display:flex;flex-direction:column}#top{order:1}.hero-waypoints{order:2}#ab
 
 .contact-form[hidden],.contact-success[hidden],[data-details-choice][hidden]{display:none}
 [hidden]{display:none !important}
+.support-illustration{display:block;width:clamp(72px,18vw,132px);height:auto;margin:0 0 1rem;object-fit:contain;filter:drop-shadow(0 8px 14px #5d20d522)}
+.support-illustration--inline{width:clamp(64px,12vw,104px);margin-inline:auto}
+.support-illustration--contact{width:clamp(96px,18vw,160px);margin:0 0 1.25rem}
+.illustration-pack{display:none}
+.case .support-illustration--work{width:96px;margin:-.25rem 0 .35rem auto}.case-grid--experience .case{overflow:hidden}
