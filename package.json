@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
-  }
+    "test": "node --test",
+    "dev": "node local-server.cjs"
+  },
+  "version": "0.1.0"
 }

@@ -39,4 +39,4 @@ Actualizá el contenido en `dist/index.html` y los estilos en `dist/styles.css`.
 
 ## Proceso de trabajo y versiones
 
-Consultá [entrada de trabajo](docs/entrada.md), [estándares](docs/estandares.md), [versionado](docs/versionado.md) y [cambios](CHANGELOG.md). La vista local se inicia con `node local-server.cjs` y se abre en http://127.0.0.1:3000/. Esta vista estática no envía formularios a Airtable.
+Consultá [entrada de trabajo](docs/entrada.md), [estándares](docs/estandares.md), [versionado](docs/versionado.md) y [cambios](CHANGELOG.md). La vista local se inicia con `npm run dev` y se abre en http://127.0.0.1:3000/. Esta vista estática no envía formularios a Airtable.
