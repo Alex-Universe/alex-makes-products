@@ -67,7 +67,7 @@ const mountHorizontalSlider = (track, label) => {
 };
 
 mountHorizontalSlider(document.querySelector('.case-grid--experience'), 'experiencias');
-mountHorizontalSlider(document.querySelector('.service-grid'), 'servicios');
+mountHorizontalSlider(document.querySelector('.service-grid:not(.commercial-services)'), 'servicios');
 mountHorizontalSlider(document.querySelector('.approach-carousel ol'), 'pasos de la metodología');
 function validateContactForm(form) {
   const values = Object.fromEntries(new FormData(form));

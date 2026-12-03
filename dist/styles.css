@@ -207,3 +207,5 @@ main{display:flex;flex-direction:column}#top{order:1}.hero-waypoints{order:2}#ab
 .case-page .eyebrow,.bolboy-site-link,.platform-role{color:#b94b0c}
 
 .commercial-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}.commercial-services article{min-width:0}.commercial-services .button{margin-top:1rem}.approach ol{line-height:2}#about,#work{scroll-margin-top:6rem}
+
+.profile-teaser{order:8}#contact{order:9}
