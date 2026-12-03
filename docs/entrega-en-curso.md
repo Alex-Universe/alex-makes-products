@@ -1,19 +1,16 @@
 # Entrega en curso · 0.1.0
 
-Rama: web-comercial-y-proceso. Consultar los hashes con git log --oneline.
+Rama: web-comercial-y-proceso. Los hashes están en git log --oneline.
 
-## Estado
+## Avances y pruebas
 
-- Línea base y documentación: preparadas.
-- Home y perfil: primera versión implementada, pendiente revisión móvil, teclado y capturas. La fecha de salida de Ticmas y el CV no se encontraron verificados.
-- Formulario: ajustes iniciales; siguen pendientes el segundo paso, idempotencia duradera, eventos de analítica y pruebas integrales. No considerar listo para publicar. El servidor local es estático y no procesa la API.
-- SEO: título y sitemap actualizados; pendiente comprobar respuesta y cabeceras en preview y producción y asegurar que preview no se indexe.
-- ChatGPT Search: mediciones pendientes según linea-base.md. No se accedió al dominio publicado ni al CDN.
+- Línea base de producción: home y Bolboy 200; perfil aún no publicado. Ver linea-base.md. ChatGPT Search y CDN pendientes.
+- Home y perfil: adaptados sobre la identidad y componentes originales; revisión visual inicial de escritorio y móvil, perfil accesible en vista local. Falta revisión completa de teclado y capturas para entrega. CV sin publicar; fecha de salida de Ticmas no verificada.
+- Formulario: dos pasos, reintento por identificador y prueba real con un único registro ficticio en la base indicada como de prueba; detalles actualizados en el mismo registro. La vista local usa simulación. Cinco pruebas unitarias aprobadas. Ver airtable.md.
+- SEO: título y sitemap actualizados. Se configuró noindex para dominios vercel.app, pendiente de verificar en un despliegue de preview.
 
-## Dependencias
+## Pendientes antes de integrar o publicar
 
-Para verificar el formulario sin contactos reales se necesita una base Airtable de prueba y sus variables en un entorno aislado. Hay que identificar los campos y resolver deduplicación persistente y autorización de actualización del registro antes de habilitar el segundo paso. No usar producción para probar.
-
-## Antes de publicar
-
-Completar pruebas, confirmar CV y fechas si se dispone de ellos, revisar enlaces, accesibilidad, rastreo y preview. Pedir autorización antes de integrar o publicar. Luego repetir las consultas indicadas en la línea base, inicialmente y a los 14 días.
+- Configurar CONTACT_SIGNING_SECRET y campos requeridos en cada entorno, sin incluir secretos en Git. Verificar garantías de deduplicación en concurrencia y prueba de error, doble clic y omisión en preview.
+- Confirmar fecha de cierre de Ticmas, CV vigente autorizado y acceso a reglas CDN. Confirmar que Clarity permite medir sesiones que entran por la home.
+- Hacer revisión final de enlaces, teclado, capturas, robots, canonicals y headers en preview. La publicación requiere autorización. Luego repetir las consultas de línea base y a los 14 días.

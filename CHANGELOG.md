@@ -6,3 +6,5 @@
 - Línea base y proceso de entrada documentados.
 - Primera versión de home comercial y perfil profesional.
 - Sitemap actualizado y ajustes iniciales del formulario.
+- Componentes visuales originales documentados y reutilizados.
+- Formulario de dos pasos, simulación local y prueba controlada en Airtable de pruebas.
