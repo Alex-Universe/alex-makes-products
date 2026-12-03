@@ -30,3 +30,11 @@ Fuente de verdad práctica para modificar el sitio. Antes de diseñar una secci�
 2. Cambiar contenido o extender clases existentes con la mínima variación necesaria. Evitar crear una segunda implementación para el mismo patrón.
 3. Verificar escritorio, móvil, teclado, foco, textos accesibles y movimiento reducido. Si cambia un patrón reutilizable, actualizar este catálogo y registrar la decisión.
 4. Antes de quitar un componente, comprobar sus usos y compatibilidad con rutas y contenidos existentes. Mantener los elementos que el pedido expresamente conserve.
+
+## Regla de ilustraciones
+
+- Una ilustración nunca es el primer elemento de una card. El contenido y el título deben establecer primero qué se está describiendo.
+- Una ilustración solo aparece cuando representa de forma directa el texto del bloque: problema, proceso, método, resultado o siguiente acción.
+- Las cards de experiencia laboral no llevan ilustraciones salvo que el caso se presente explícitamente como proyecto visual. La trayectoria se entiende por cargo, fechas, contexto y logros.
+- No combinar una ilustración con una foto de persona en el mismo componente. `bio-profile` usa la foto como único recurso visual principal.
+- No apilar varias ilustraciones en una card. Si hay más de un estado relevante, llevarlos a una sección de proceso o a una ayuda independiente.
