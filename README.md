@@ -4,7 +4,7 @@ Portfolio de Alex Sánchez sobre estrategia de producto, IA aplicada y automatiz
 
 ## Vista previa local
 
-Abrí `dist/index.html` en un navegador o serví el directorio `dist` con un servidor estático.
+Ejecutá `npm run dev` y abrí http://127.0.0.1:3000/. El formulario usa una simulación local en memoria.
 
 ## Editar el sitio
 
