@@ -23,7 +23,7 @@ El pack contiene una hero especial, 22 estados útiles y 2 reservas, derivados d
 | `state-11` | Prototipar | MVP y metodología |
 | `state-12` | Probar con usuarios | Validación |
 | `state-13` | Iterar con feedback | Metodología |
-| `state-14` | Orientar el roadmap | Sobre mí y metodología |
+| `state-14` | Orientar el roadmap | Metodología y priorización |
 | `state-15` | Priorizar | Servicios |
 | `state-16` | Medir | Contacto y casos |
 | `state-17` | Operación en calma | Automatización |
