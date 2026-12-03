@@ -48,3 +48,7 @@ Fuente de verdad práctica para modificar el sitio. Antes de diseñar una secci�
 ## Biblioteca visual
 
 Las ilustraciones de apoyo no se muestran dentro de servicios, casos ni experiencias laborales. La página `/recursos.html` funciona como catálogo para revisar el pack, el hero y el GIF de metodología. En las páginas públicas se conserva sólo el arte específico del hero y el GIF de metodología; el resto queda fuera del flujo de lectura.
+
+## Storytelling de experiencia
+
+La sección `#work` cuenta la trayectoria en orden cronológico: Ticmas, Edison, Digital House, Despegar y Telecom. En escritorio cada experiencia ocupa el ancho disponible y se apila con scroll vertical mediante tarjetas `position: sticky`; en móvil conserva lectura lineal y desplazamiento horizontal. Cada tarjeta puede incluir una marca textual y enlace externo, sin usar fotos ni ilustraciones como primer elemento.

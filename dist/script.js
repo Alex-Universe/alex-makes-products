@@ -111,6 +111,38 @@ if (experienceSection && experienceTrack && experienceShell) {
   updateExperienceProgress();
 }
 
+/* Experiencia como relato de carrera: cada etapa conserva su contenido,
+   pero suma contexto de marca y un enlace verificable al sitio. */
+const experienceStory = document.querySelector('#work');
+const experienceCards = [...document.querySelectorAll('#work .case-grid--experience .case')];
+const experienceMeta = [
+  { mark: 'ticmas', url: 'https://www.ticmas.com/', label: 'Visitar Ticmas ↗' },
+  { mark: 'edison', url: 'https://somosedison.com/', label: 'Visitar Edison ↗' },
+  { mark: 'digitalhouse', url: 'https://www.digitalhouse.com/', label: 'Visitar Digital House ↗' },
+  { mark: 'despegar', url: 'https://www.despegar.com.ar/', label: 'Visitar Despegar ↗' },
+  { mark: 'telecom', url: 'https://institucional.telecom.com.ar/', label: 'Visitar Telecom ↗' }
+];
+if (experienceStory && experienceCards.length) {
+  experienceStory.classList.add('experience-story');
+  const intro = document.createElement('p');
+  intro.className = 'experience-story-intro';
+  intro.textContent = 'De entender la operación en grandes organizaciones a construir productos que la hacen más simple.';
+  experienceStory.querySelector('h2')?.after(intro);
+  experienceCards.forEach((card, index) => {
+    const meta = experienceMeta[index];
+    if (!meta) return;
+    card.style.setProperty('--experience-index', index);
+    const brand = document.createElement('div');
+    brand.className = 'experience-brand';
+    brand.innerHTML = `<span class="experience-logo experience-logo--${meta.mark}" aria-label="${meta.mark}">${meta.mark}</span><a href="${meta.url}" target="_blank" rel="noopener noreferrer">${meta.label}</a>`;
+    card.prepend(brand);
+  });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reveal = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting)), { threshold: .45 });
+    experienceCards.forEach(card => reveal.observe(card));
+  }
+}
+
 const track = name => { if (typeof window.clarity === 'function') window.clarity('event', name); };
 document.querySelectorAll('a[href$="#contact"]').forEach(link => link.addEventListener('click', () => track('contact_click')));
 document.querySelectorAll('[data-contact-flow]').forEach(container => {
