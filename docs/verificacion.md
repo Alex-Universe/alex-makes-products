@@ -26,6 +26,17 @@ HTML principal y enlaces presentes en archivos locales. Sitemap local incluye la
 
 `npm test`: cinco pruebas aprobadas. La vista local no usa credenciales ni conecta a Airtable; contiene una simulación en memoria. En la base identificada como de prueba se creó un registro ficticio controlado. No se enviaron registros a producción.
 
+## Resumen de pruebas de la entrega
+
+| Fecha / versión | Comando o recorrido | Resultado | Alcance | Evidencia |
+| --- | --- | --- | --- | --- |
+| 3 dic. 2026 / 0.1.0 | `npm test` | Aprobado, 5 pruebas | Local | Commit `bd6e9d3` |
+| 3 dic. 2026 / 0.1.0 | Home, perfil y Bolboy en `npm run dev` | Aprobado, 200 local | Local | Rutas revisadas con navegador |
+| 3 dic. 2026 / 0.1.0 | Envío, reintento y detalles opcionales | Aprobado, 1 registro ficticio | Base de prueba | `docs/airtable.md` |
+| 3 dic. 2026 / 0.1.0 | Doble envío simultáneo | Aprobado en simulador; Airtable pendiente | Simulador local | Mismo identificador devuelto |
+
+Pendientes de prueba: teclado completo, preview, concurrencia real en Airtable, omisión y error del segundo paso en preview, cabeceras de noindex y verificación post-publicación.
+
 ## Publicación y medición
 
 Antes de publicar: configurar el secreto y campos necesarios, verificar la deduplicación concurrente, las pantallas y la medición en preview, y obtener autorización. Ver `airtable.md` y `entrega-en-curso.md`. No se encontró CV autorizado para descarga; el perfil usa ago. 2025 — dic. 2026 para Ticmas según el dato recibido.
