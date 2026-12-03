@@ -51,4 +51,4 @@ Las ilustraciones de apoyo no se muestran dentro de servicios, casos ni experien
 
 ## Storytelling de experiencia
 
-La sección `#work` cuenta la trayectoria en orden cronológico: Ticmas, Edison, Digital House, Despegar y Telecom. En escritorio cada experiencia ocupa el ancho disponible y se apila con scroll vertical mediante tarjetas `position: sticky`; en móvil conserva lectura lineal y desplazamiento horizontal. Cada tarjeta puede incluir una marca textual y enlace externo, sin usar fotos ni ilustraciones como primer elemento.
+La sección `#work` cuenta la trayectoria en orden cronológico: Ticmas, Edison, Digital House, Despegar y Telecom. En escritorio cada experiencia ocupa el ancho disponible y se apila con scroll vertical mediante tarjetas `position: sticky`: el resumen horizontal queda a la izquierda y los detalles se recorren verticalmente a la derecha con un parallax leve. En móvil conserva lectura lineal y desplazamiento horizontal. El acceso externo es un icono en la esquina, la duración se muestra junto al período y el relato se escribe en primera persona, sin usar fotos ni ilustraciones como primer elemento.

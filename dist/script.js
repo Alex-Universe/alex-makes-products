@@ -111,16 +111,22 @@ if (experienceSection && experienceTrack && experienceShell) {
   updateExperienceProgress();
 }
 
-/* Experiencia como relato de carrera: cada etapa conserva su contenido,
-   pero suma contexto de marca y un enlace verificable al sitio. */
+/* Experiencia como relato de carrera: resumen horizontal + detalles verticales. */
 const experienceStory = document.querySelector('#work');
 const experienceCards = [...document.querySelectorAll('#work .case-grid--experience .case')];
 const experienceMeta = [
-  { mark: 'ticmas', url: 'https://www.ticmas.com/', label: 'Visitar Ticmas ↗' },
-  { mark: 'edison', url: 'https://somosedison.com/', label: 'Visitar Edison ↗' },
-  { mark: 'digitalhouse', url: 'https://www.digitalhouse.com/', label: 'Visitar Digital House ↗' },
-  { mark: 'despegar', url: 'https://www.despegar.com.ar/', label: 'Visitar Despegar ↗' },
-  { mark: 'telecom', url: 'https://institucional.telecom.com.ar/', label: 'Visitar Telecom ↗' }
+  { url: 'https://www.ticmas.com/', label: 'Abrir sitio de Ticmas' },
+  { url: 'https://somosedison.com/', label: 'Abrir sitio de Edison' },
+  { url: 'https://www.digitalhouse.com/', label: 'Abrir sitio de Digital House' },
+  { url: 'https://www.despegar.com.ar/', label: 'Abrir sitio de Despegar' },
+  { url: 'https://institucional.telecom.com.ar/', label: 'Abrir sitio de Telecom' }
+];
+const firstPersonExperience = [
+  ['Lideré la evolución de producto con foco en IA para fortalecer la formación de talento en empresas e industrias.', 'Identifiqué oportunidades para aplicar IA a partir de las necesidades de alumnos, docentes y supervisores.', 'Evolucioné herramientas para docentes y supervisores, facilitando el seguimiento de alumnos.', 'Diseñé experiencias que integran clases en vivo, prácticas, instancias presenciales, evaluaciones y contenidos.'],
+  ['Lideré la estrategia y ejecución de producto desde cero para una plataforma autogestiva de cursos en vivo.', 'Construí un ecosistema con marketplace, checkout, portal del alumno y panel administrativo.', 'Contribuí al lanzamiento de más de 200 cursos y a la formación de 6.000 estudiantes en habilidades digitales.', 'Automaticé procesos operativos con n8n, Airtable, Bubble y agentes de IA.'],
+  ['Acompañé la evolución de Playground, el LMS del programa Certified Tech Developer junto a Mercado Libre, con foco en research y experiencia de aprendizaje.', 'Investigué necesidades y fricciones de estudiantes para orientar decisiones de producto.', 'Articulé contenidos teóricos, videos, lecturas y prácticas guiadas en la experiencia.', 'Priorizé mejoras de usabilidad, engagement y autoaprendizaje.'],
+  ['Acompañé al PM en la evolución de procesos de posventa y flujos de autogestión para viajeros.', 'Analicé cambios voluntarios, cancelaciones, apertura de tickets y reprogramaciones.', 'Contribuí a simplificar la autogestión y mejorar la experiencia de viaje.', 'Participé en integraciones con proveedores mediante APIs REST.'],
+  ['Trabajé en Network Inventory para mejorar la operación de la red de telecomunicaciones.', 'Analicé necesidades del negocio y de la operación de Network Inventory.', 'Definí soluciones para optimizar y automatizar procesos de operación de la red.', 'Articulé análisis funcional con desarrollo Java para implementar soluciones operativas.']
 ];
 if (experienceStory && experienceCards.length) {
   experienceStory.classList.add('experience-story');
@@ -132,15 +138,33 @@ if (experienceStory && experienceCards.length) {
     const meta = experienceMeta[index];
     if (!meta) return;
     card.style.setProperty('--experience-index', index);
-    const brand = document.createElement('div');
-    brand.className = 'experience-brand';
-    brand.innerHTML = `<span class="experience-logo experience-logo--${meta.mark}" aria-label="${meta.mark}">${meta.mark}</span><a href="${meta.url}" target="_blank" rel="noopener noreferrer">${meta.label}</a>`;
-    card.prepend(brand);
+    const link = document.createElement('a');
+    link.className = 'experience-link';
+    link.href = meta.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', meta.label);
+    link.textContent = '↗';
+    card.prepend(link);
+    const period = card.querySelector('.experience-period');
+    if (period) period.insertAdjacentHTML('afterbegin', '<span class="experience-duration-label">Duración · </span>');
+    const paragraphs = [...card.querySelectorAll('p')].filter(p => !p.classList.contains('case-type') && !p.classList.contains('experience-role') && !p.classList.contains('experience-period'));
+    const bullets = [...card.querySelectorAll('ul:not(.tags) li')];
+    const copy = firstPersonExperience[index] || [];
+    if (paragraphs[0] && copy[0]) paragraphs[0].textContent = copy[0];
+    bullets.forEach((bullet, bulletIndex) => { if (copy[bulletIndex + 1]) bullet.textContent = copy[bulletIndex + 1]; });
   });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-active', entry.isIntersecting)), { threshold: .45 });
     experienceCards.forEach(card => reveal.observe(card));
   }
+  const updateParallax = () => experienceCards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const offset = Math.max(-18, Math.min(18, (window.innerHeight * .52 - rect.top) * .035));
+    card.style.setProperty('--experience-parallax', `${offset}px`);
+  });
+  window.addEventListener('scroll', updateParallax, { passive: true });
+  updateParallax();
 }
 
 const track = name => { if (typeof window.clarity === 'function') window.clarity('event', name); };
