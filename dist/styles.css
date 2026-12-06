@@ -782,6 +782,9 @@ body:has(.cosmic-viewport) .cosmic-bg{display:none}
 .faq summary:focus-visible,.needs a:focus-visible,.difference a:focus-visible{outline:3px solid #f5f2ff;outline-offset:4px}
 @media(max-width:760px){.needs-grid,.difference-grid,.projects .project-grid{grid-template-columns:1fr}#top p.hero-subtitle{max-width:100%}.needs-grid article,.difference-grid article,.projects .project-card{padding:1.25rem}}
 @media(min-width:1600px){#services .service-grid.commercial-services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;overflow:visible;padding:0;margin:1.5rem 0 0}#services .service-grid.commercial-services .service-card{min-width:0!important;flex:none!important;width:auto!important}}
+.site-header #main-nav .nav-link{font-size:calc(.85rem - 2px)}
+.site-header #main-nav .nav-link .material-symbols-outlined{font-size:20px}
+@media(max-width:760px){.site-header #main-nav .nav-link span:not(.material-symbols-outlined){font-size:calc(.72rem - 2px)}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
