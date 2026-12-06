@@ -43,18 +43,6 @@ const navigation = document.querySelector('#main-nav');
   syncRoute();
 })();
 
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let cosmicFrame = 0;
-  const updateCosmicShift = () => {
-    document.body.style.setProperty('--cosmic-shift', `${-Math.min(48, window.scrollY * 0.03)}px`);
-    cosmicFrame = 0;
-  };
-  window.addEventListener('scroll', () => {
-    if (!cosmicFrame) cosmicFrame = window.requestAnimationFrame(updateCosmicShift);
-  }, { passive: true });
-  updateCosmicShift();
-}
-
 function createProfileIdentity() {
   const profile = document.createElement('div');
   profile.className = 'bio-profile';
@@ -97,35 +85,6 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
     document.fonts.ready.then(fitHeroTitle);
     fitHeroTitle();
   }
-  if (hero) {
-    const parallax = document.createElement('div');
-    parallax.className = 'hero-parallax';
-    parallax.setAttribute('aria-hidden', 'true');
-    [0.12, 0.22, 0.34].forEach((depth, index) => {
-      const layer = document.createElement('span');
-      layer.className = `hero-parallax-layer hero-parallax-layer--${index + 1}`;
-      layer.dataset.depth = String(depth);
-      parallax.append(layer);
-    });
-    hero.prepend(parallax);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!reduceMotion.matches) {
-      let ticking = false;
-      const updateParallax = () => {
-        const rect = hero.getBoundingClientRect();
-        const progress = Math.max(-1, Math.min(1, -rect.top / Math.max(rect.height, 1)));
-        parallax.querySelectorAll('[data-depth]').forEach(layer => {
-          layer.style.transform = `translate3d(0, ${progress * Number(layer.dataset.depth) * 110}px, 0)`;
-        });
-        ticking = false;
-      };
-      window.addEventListener('scroll', () => {
-        if (!ticking) { window.requestAnimationFrame(updateParallax); ticking = true; }
-      }, { passive: true });
-      updateParallax();
-    }
-  }
-
   const scene = (id, alt) => {
     const image = document.createElement('img');
     image.className = 'support-illustration cosmic-support-illustration';
@@ -187,7 +146,7 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
   const approachSteps = document.querySelector('#approach .approach-carousel > ol');
   const approachCopy = document.querySelector('#approach .approach-copy');
   if (approachCopy) {
-    approachCopy.innerHTML = '<p class="eyebrow">METODOLOGÍA DE PRODUCTO + IA</p><h2>Construí con evidencia, paso a paso.</h2><p class="approach-intro">La metodología conecta estrategia, diseño y tecnología en un proceso continuo: se parte de un problema real, se formula una hipótesis y se la pone a prueba. La IA acelera la exploración y la ejecución, pero las decisiones se sostienen en las señales de uso, negocio y operación.</p><a class="button secondary approach-cta" href="#contact">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>';
+    approachCopy.innerHTML = '<p class="eyebrow">METODOLOGÍA DE PRODUCTO + IA</p><h2>Construí con evidencia, paso a paso.</h2><p class="approach-intro">La metodología conecta estrategia, diseño y tecnología en un proceso continuo: se parte de un problema real, se formula una hipótesis y se la pone a prueba. La IA acelera la exploración y la ejecución, pero las decisiones se sostienen en las señales de uso, negocio y operación.</p>';
   }
   if (approachSteps && approachSteps.children.length === 3) {
     approachSteps.insertAdjacentHTML('beforeend', '<li><span class="approach-icon material-symbols-outlined" aria-hidden="true">bar_chart</span><b>Medir</b><span>Combinar señales de uso, feedback y operación para separar interés de impacto.</span></li><li><span class="approach-icon material-symbols-outlined" aria-hidden="true">sync</span><b>Iterar</b><span>Mejorar la solución, automatizar lo repetible y decidir el siguiente aprendizaje.</span></li>');

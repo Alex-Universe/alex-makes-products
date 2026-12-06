@@ -81,3 +81,11 @@ Fecha: 3 de diciembre de 2026. Alcance: local.
 - Verificación local: `node --check dist/script.js` y `git diff --check` aprobados; el navegador muestra transformaciones `matrix3d`, cambios de Z por capa al hacer scroll y una sola posición por recurso.
 - Perfil reutilizable verificado en `/sobre-mi` y home: subtítulo bloqueado en dos líneas, con foto, nombre y redes centrados cuando corresponde.
 - Reduced motion: se eliminan cámara, inclinación, profundidad y escala animadas.
+
+### Revisión de calidad responsive · 6 dic. 2026
+
+- Se retiró el parallax de hero duplicado que se inyectaba y luego se ocultaba por CSS; queda una única escena cósmica como fuente de profundidad.
+- Se eliminó el listener de scroll asociado a esa escena obsoleta y el CTA redundante de metodología.
+- Metodología: cards sin borde superior, separación fluida entre pasos y ancho completo del contenedor disponible.
+- Verificación técnica: `node --check dist/script.js`, `npm test` (5 pruebas) y `git diff --check` aprobados.
+- Responsive pendiente de captura visual final en 320px, 768px, 1365px y 1920px; no se modificaron recursos binarios para evitar pérdida de calidad.
