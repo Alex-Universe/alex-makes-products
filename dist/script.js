@@ -185,10 +185,16 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
     if (contactHeading) contactHeading.textContent = 'Contame qué querés resolver, simplificar o construir.';
     contactDescription?.remove();
   }
+  const approachSteps = document.querySelector('#approach .approach-carousel > ol');
+  if (approachSteps && approachSteps.children.length === 3) {
+    approachSteps.insertAdjacentHTML('beforeend', '<li><span class="approach-icon material-symbols-outlined" aria-hidden="true">bar_chart</span><b>Medimos el impacto</b><span>Combinamos señales de uso, feedback y operación para separar interés de impacto.</span></li><li><span class="approach-icon material-symbols-outlined" aria-hidden="true">autorenew</span><b>Iteramos con evidencia</b><span>Mejoramos la solución, automatizamos lo repetible y definimos el siguiente aprendizaje.</span></li>');
+  }
   replaceFlowScenes('#approach .approach-carousel > ol > li', [
     ['02_descubrimiento', 'Flujo de descubrimiento y escucha'],
     ['04_organizacion', 'Flujo de organización y foco'],
-    ['12_validacion', 'Flujo de validación y aprendizaje']
+    ['12_validacion', 'Flujo de validación y aprendizaje'],
+    ['09_datos', 'Flujo de medición y señales'],
+    ['16_mejora', 'Flujo de iteración y mejora']
   ]);
   document.querySelector('#approach .approach-visual')?.remove();
   document.querySelectorAll('#approach .approach-icon').forEach(icon => icon.remove());

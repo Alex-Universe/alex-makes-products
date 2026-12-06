@@ -698,6 +698,8 @@ body:has(.cosmic-viewport){isolation:isolate}
 .site-footer::before{content:"";position:absolute;top:-1px;left:50%;width:min(100%,var(--content));height:1px;background:linear-gradient(90deg,transparent,rgba(182,154,255,.7),transparent);transform:translateX(-50%);pointer-events:none}
 @media(max-width:760px){.site-header nav .nav-link.is-active::after,.site-header nav .nav-link[aria-current]::after{right:9px;bottom:4px;left:9px;height:3px}.site-footer{margin-top:3rem;padding-top:2.25rem}}
 @media(prefers-reduced-motion:reduce){.site-header nav .nav-link{transition:none}}
+.admin-gate-card{width:min(100%,420px);padding:2.5rem 1.5rem;background:transparent;text-align:center}.admin-passcode{display:flex;justify-content:center;gap:.7rem}.admin-passcode input{width:3rem;height:4rem;padding:0;border:1px solid rgba(182,154,255,.62);border-radius:12px;background:rgba(28,21,51,.72);color:var(--ink);font:700 2rem/1 Roboto,Arial,sans-serif;text-align:center;caret-color:var(--violet);transition:border-color .2s ease,transform .2s ease,background .2s ease}.admin-passcode input:focus{border-color:var(--violet);background:#241a43;transform:translateY(-3px)}.admin-gate-error{margin-top:1rem;color:#ffb4c7}.admin-page.admin-locked{background:radial-gradient(circle at 50% 35%,#241a43 0,#100d1f 60%)}
+@media(max-width:520px){.admin-passcode{gap:.35rem}.admin-passcode input{width:2.55rem;height:3.35rem;font-size:1.65rem}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
