@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#100D1F"/><stop offset="1" stop-color="#1B1440"/></linearGradient>
+    <style>
+      .tbl{fill:#24164E;stroke:#B69AFF;stroke-width:3}
+      .head{fill:#3B257A}
+      .t{font:600 18px Roboto,Arial,sans-serif;fill:#F5F2FF}
+      .s{font:400 14px Roboto,Arial,sans-serif;fill:#D5CBFF}
+      .line{stroke:#B69AFF;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" rx="24"/>
+  <g transform="translate(90,90)"><rect width="220" height="240" rx="16" class="tbl"/><rect width="220" height="48" rx="16" class="head"/><text x="22" y="30" class="t">Usuario</text><text x="22" y="80" class="s">id</text><text x="22" y="112" class="s">nombre</text><text x="22" y="144" class="s">email</text></g>
+  <g transform="translate(490,140)"><rect width="220" height="240" rx="16" class="tbl"/><rect width="220" height="48" rx="16" class="head"/><text x="22" y="30" class="t">Pedido</text><text x="22" y="80" class="s">id</text><text x="22" y="112" class="s">estado</text><text x="22" y="144" class="s">total</text></g>
+  <line x1="310" y1="210" x2="490" y2="250" class="line"/>
+</svg>

@@ -39,4 +39,4 @@ http.createServer((req, res) => {
     }
     res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'X-Robots-Tag': 'noindex, nofollow' }).end(data);
   });
-}).listen(3000, '127.0.0.1', () => console.log('Vista local con formulario simulado: http://127.0.0.1:3000'));
+}).listen(Number(process.env.PORT || 3000), process.env.HOST || '0.0.0.0', () => console.log(`Vista local con formulario simulado: http://127.0.0.1:${process.env.PORT || 3000}`));

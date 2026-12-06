@@ -42,3 +42,42 @@ Pendientes de prueba: teclado completo, preview, concurrencia real en Airtable, 
 Antes de publicar: configurar el secreto y campos necesarios, verificar la deduplicación concurrente, las pantallas y la medición en preview, y obtener autorización. Ver `airtable.md` y `entrega-en-curso.md`. No se encontró CV autorizado para descarga; el perfil usa ago. 2025 — dic. 2026 para Ticmas según el dato recibido.
 
 Después de publicar: comprobar las tres rutas, canonicals, robots, sitemap y cabeceras, y ejecutar el protocolo exacto de `linea-base.md`. Repetir 14 días después de la primera medición. La presencia en ChatGPT Search es un resultado a medir, no una garantía. Si Clarity permite segmentar sesiones de entrada por home, calcular consultas confirmadas / sesiones de entrada por home; de lo contrario registrar la limitación.
+
+## Fase de actualización V5.4 · 0.2.0 en preparación
+
+
+Fecha: 3 de diciembre de 2026. Alcance: local.
+
+- Sistema visual: Dark Violet accesible, superficies por elevación tonal, botones y tarjetas con radio de 12px.
+- Navegación: rutas públicas con acceso contextual a Biblioteca.
+- Biblioteca: 22 robots transparentes V5.4 cargados desde catalogo.json, 16 flujos SVG y pestaña Backgrounds separada en Admin.
+- Experiencia: detalle con categoría en una fila, título reducido a 18px, duración calculada y tags animados reutilizando bio-skills con pausa.
+- Perfil: acceso consistente a Email, LinkedIn, GitHub y WhatsApp en el teaser y en Sobre mí.
+- Accesibilidad: alt descriptivo, lazy loading, foco visible y reducción de movimiento preservada.
+- Verificación técnica: `node --check dist/script.js` y `npm test` (5 pruebas) aprobados.
+- Pendiente: la vista del navegador embebido no pudo conectarse de forma estable al servidor local durante esta sesión; falta captura visual final de escritorio y móvil y prueba en preview.
+
+## Fondo narrativo en capas · 5 dic. 2026
+
+- Alcance local: la home usa los seis recursos existentes de `dist/bg` sobre un lienzo continuo de alto documental. El planeta atómico se ancla cerca del banner de Bolboy; las otras capas acompañan el recorrido y no se repiten como baldosas.
+- Verificación: `node --check dist/script.js` y `git diff --check` sin errores. En el navegador local, el lienzo y la página miden 3251px, las seis capas tienen `background-repeat: no-repeat`, el banner de Bolboy comienza en 1626px y el planeta se ubica en su tramo. Captura visual del hero: nebulosa y estrellas sin planeta.
+- Pendiente: revisión visual adicional en móvil y 1920px antes de publicar.
+
+### Perspectiva Z · 5 dic. 2026
+
+- El hero aplica perspectiva al visual y las seis capas del fondo usan profundidad e inclinación según scroll y puntero, sin mover el texto.
+- Comprobación local: el visual del hero cambia de `translateZ(24px)` al inicio a `translateZ(-40px)` cerca de Bolboy; la capa de estrellas avanza de aproximadamente `-39px` a `72px`. Navegador sin errores de consola.
+- `prefers-reduced-motion` deja las capas y el visual sin transformaciones animadas.
+
+### Titular de portada · 5 dic. 2026
+
+- H1: «Haz más eficiente tu negocio con tecnología», un único elemento semántico en dos líneas visuales. H2: propuesta de productos digitales y automatización, con peso de texto secundario.
+- Revisado en navegador local a 1017px, vista móvil estrecha (288px CSS efectivos) y vista amplia (1477px CSS efectivos): dos líneas, sin desborde horizontal y sin errores de consola. El ajuste conserva un máximo de 500px en escritorio y 90% del ancho útil en mobile.
+- `node --check dist/script.js` y `git diff --check`: aprobados.
+
+### Parallax 3D compartido · 6 dic. 2026
+
+- La escena se reorganizó como `.cosmic-viewport` (recorte) → `.cosmic-bg` (cámara con `perspective` y `transform-style: preserve-3d`) → seis planos transparentes con `translate3d(x,y,z)` y escala compensatoria.
+- Verificación local: `node --check dist/script.js` y `git diff --check` aprobados; el navegador muestra transformaciones `matrix3d`, cambios de Z por capa al hacer scroll y una sola posición por recurso.
+- Perfil reutilizable verificado en `/sobre-mi` y home: subtítulo bloqueado en dos líneas, con foto, nombre y redes centrados cuando corresponde.
+- Reduced motion: se eliminan cámara, inclinación, profundidad y escala animadas.

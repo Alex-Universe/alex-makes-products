@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#100D1F"/><stop offset="1" stop-color="#1B1440"/></linearGradient>
+    <style>
+      .line{stroke:#B69AFF;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .node{fill:#2A1D57;stroke:#B69AFF;stroke-width:3}
+      .label{font:600 20px Roboto,Arial,sans-serif;fill:#F5F2FF}
+      .sub{font:400 14px Roboto,Arial,sans-serif;fill:#D5CBFF}
+    </style>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" rx="24"/>
+  <rect x="85" y="90" width="180" height="92" rx="16" class="node"/>
+  <rect x="315" y="60" width="180" height="92" rx="16" class="node"/>
+  <rect x="315" y="210" width="180" height="92" rx="16" class="node"/>
+  <rect x="545" y="135" width="170" height="92" rx="16" class="node"/>
+  <path d="M265 136h50M405 152v58M495 106h50M495 256h50" class="line"/>
+  <text x="110" y="125" class="label">Negocio</text><text x="110" y="149" class="sub">cliente, rubro, canal</text>
+  <text x="340" y="95" class="label">Proceso</text><text x="340" y="119" class="sub">pasos, reglas, estados</text>
+  <text x="340" y="245" class="label">Entidad</text><text x="340" y="269" class="sub">pedido, usuario, tarea</text>
+  <text x="570" y="170" class="label">Acción</text><text x="570" y="194" class="sub">crear, sincronizar, notificar</text>
+</svg>

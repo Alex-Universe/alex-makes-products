@@ -1,0 +1,106 @@
+{
+  "version": "V5.3",
+  "descripcion": "Biblioteca de vectores de flujo, entidades, integraciones y agentes, sin robot.",
+  "archivos": [
+    {
+      "id": "01_idea",
+      "file": "svg/01_idea.svg"
+    },
+    {
+      "id": "02_descubrimiento",
+      "file": "svg/02_descubrimiento.svg"
+    },
+    {
+      "id": "03_caos",
+      "file": "svg/03_caos.svg"
+    },
+    {
+      "id": "04_organizacion",
+      "file": "svg/04_organizacion.svg"
+    },
+    {
+      "id": "05_conexion",
+      "file": "svg/05_conexion.svg"
+    },
+    {
+      "id": "06_integracion",
+      "file": "svg/06_integracion.svg"
+    },
+    {
+      "id": "07_automatizacion",
+      "file": "svg/07_automatizacion.svg"
+    },
+    {
+      "id": "08_producto",
+      "file": "svg/08_producto.svg"
+    },
+    {
+      "id": "09_datos",
+      "file": "svg/09_datos.svg"
+    },
+    {
+      "id": "10_crecimiento",
+      "file": "svg/10_crecimiento.svg"
+    },
+    {
+      "id": "11_seguridad",
+      "file": "svg/11_seguridad.svg"
+    },
+    {
+      "id": "12_validacion",
+      "file": "svg/12_validacion.svg"
+    },
+    {
+      "id": "13_colaboracion",
+      "file": "svg/13_colaboracion.svg"
+    },
+    {
+      "id": "14_entrega",
+      "file": "svg/14_entrega.svg"
+    },
+    {
+      "id": "15_seguimiento",
+      "file": "svg/15_seguimiento.svg"
+    },
+    {
+      "id": "16_mejora",
+      "file": "svg/16_mejora.svg"
+    },
+    {
+      "id": "17_entidades_y_relaciones",
+      "file": "svg/17_entidades_y_relaciones.svg"
+    },
+    {
+      "id": "18_agentes_orquestados",
+      "file": "svg/18_agentes_orquestados.svg"
+    },
+    {
+      "id": "19_pipeline_api_a_api",
+      "file": "svg/19_pipeline_api_a_api.svg"
+    },
+    {
+      "id": "20_tablero_de_estados",
+      "file": "svg/20_tablero_de_estados.svg"
+    },
+    {
+      "id": "21_entidades_campos",
+      "file": "svg/21_entidades_campos.svg"
+    },
+    {
+      "id": "22_agentes_y_herramientas",
+      "file": "svg/22_agentes_y_herramientas.svg"
+    },
+    {
+      "id": "flujo-operativo-estado-1",
+      "file": "svg/flujo-operativo-estado-1.svg"
+    },
+    {
+      "id": "flujo-operativo-estado-2",
+      "file": "svg/flujo-operativo-estado-2.svg"
+    },
+    {
+      "id": "flujo-operativo-estado-3",
+      "file": "svg/flujo-operativo-estado-3.svg"
+    }
+  ]
+}

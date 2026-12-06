@@ -4,6 +4,27 @@
 node_modules/
 .next/
 dist/
+!dist/
+dist/*
+!dist/flujo-operativo-v4.gif
+!dist/cosmic-library.js
+!dist/admin.html
+!dist/admin-gate.js
+!dist/resource-redirect.js
+!dist/brand/
+!dist/brand/robots/
+!dist/brand/robots/catalogo.json
+!dist/brand/robots/webp/
+!dist/brand/robots/webp/*.webp
+!dist/brand/flows/
+!dist/brand/flows/*.svg
+!dist/brand/flows/catalogo.json
+!dist/brand/backgrounds/
+!dist/brand/backgrounds/*.webp
+!dist/brand/gifs/
+!dist/brand/gifs/*
 
 .vercel
 .env*
+
+.local-server*.log

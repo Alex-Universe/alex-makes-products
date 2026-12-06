@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#100D1F"/><stop offset="1" stop-color="#1B1440"/></linearGradient>
+    <style>
+      .line{stroke:#B69AFF;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .node{fill:#2A1D57;stroke:#B69AFF;stroke-width:3}
+      .label{font:600 20px Roboto,Arial,sans-serif;fill:#F5F2FF;text-anchor:middle}
+      .sub{font:400 14px Roboto,Arial,sans-serif;fill:#D5CBFF;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" rx="24"/>
+  <rect x="300" y="48" width="200" height="88" rx="18" class="node"/>
+  <circle cx="170" cy="255" r="64" class="node"/>
+  <circle cx="400" cy="255" r="64" class="node"/>
+  <circle cx="630" cy="255" r="64" class="node"/>
+  <rect x="250" y="360" width="300" height="68" rx="18" class="node"/>
+  <path d="M400 136v55M220 255h116M464 255h102M400 319v41" class="line"/>
+  <text x="400" y="84" class="label">Orquestador</text><text x="400" y="105" class="sub">coordina el flujo</text>
+  <text x="170" y="252" class="label">Agente</text><text x="170" y="274" class="sub">conocimiento</text>
+  <text x="400" y="252" class="label">Agente</text><text x="400" y="274" class="sub">validación</text>
+  <text x="630" y="252" class="label">Agente</text><text x="630" y="274" class="sub">acciones</text>
+  <text x="400" y="393" class="label">Resultado</text><text x="400" y="414" class="sub">respuesta útil y trazable</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#100D1F"/><stop offset="1" stop-color="#1B1440"/></linearGradient>
+    <style>
+      .col{fill:#24164E;stroke:#B69AFF;stroke-width:2}
+      .card{fill:#F5F2FF;opacity:.95}
+      .title{font:700 20px Roboto,Arial,sans-serif;fill:#F5F2FF;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" rx="24"/>
+  <rect x="50" y="70" width="210" height="340" rx="20" class="col"/>
+  <rect x="295" y="70" width="210" height="340" rx="20" class="col"/>
+  <rect x="540" y="70" width="210" height="340" rx="20" class="col"/>
+  <text x="155" y="105" class="title">Planificado</text>
+  <text x="400" y="105" class="title">En curso</text>
+  <text x="645" y="105" class="title">Resuelto</text>
+  <rect x="75" y="140" width="160" height="60" rx="14" class="card"/>
+  <rect x="75" y="220" width="160" height="60" rx="14" class="card"/>
+  <rect x="320" y="140" width="160" height="60" rx="14" class="card"/>
+  <rect x="320" y="220" width="160" height="60" rx="14" class="card"/>
+  <rect x="565" y="140" width="160" height="60" rx="14" class="card"/>
+</svg>

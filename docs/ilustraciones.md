@@ -1,10 +1,27 @@
-# Pack de ilustraciones
+# Biblioteca de ilustraciones V5.4
 
-El pack contiene una hero especial, 22 estados útiles y 2 reservas, derivados de una dirección visual coherente con el robot, el violeta luminoso y las ayudas infográficas del sitio. Las imágenes viven en `dist/illustrations/` y se usan como apoyo de lectura, no como decoración repetitiva.
+La biblioteca vigente contiene 22 robots transparentes y conectores vectoriales. Las escenas viven en `dist/brand/robots/webp/`, el catálogo en `dist/brand/robots/catalogo.json` y los flujos en `dist/brand/flows/`. Se usan como apoyo de lectura, no como decoración repetitiva.
+
+## Reglas V4.1
+
+- Seleccionar por `id` o `concepto` del catálogo.
+- Las escenas tienen canal alfa: no agregar fondos, máscaras ni `mix-blend-mode`; el fondo cósmico es una capa independiente.
+- Mantener tamaño intrínseco y `object-fit: contain`; no estirar, recolorear ni aplicar filtros.
+- Usar tarjetas de 12px sin bordes; no usar la biblioteca como hero de pantalla completa.
+- Usar `alt` del catálogo cuando la escena comunica y `alt=""` si es decorativa.
+- Combinar un conector vectorial con una escena solo cuando clarifique un flujo.
 
 ## Hero
 
-`dist/hero-commercial.png` reemplaza el GIF original únicamente en la portada. Tiene composición horizontal, espacio visual para el titular y comunica el paso de trabajo manual a proceso conectado y producto funcionando.
+`dist/flujo-operativo-v4.gif` es la pieza vigente de la portada. Su composición muestra el paso de tareas dispersas a trabajo organizado y acompaña el titular sin reemplazarlo.
+
+`dist/flujo-operativo-v4.gif` acompaña el contacto debajo del título: retoma el lenguaje de flujo del hero y muestra cómo una necesidad dispersa se organiza. No se usa como sticker dentro del formulario.
+
+`dist/fondo-espacial-violeta.png` se usa como atmósfera de portada mediante tres capas CSS con profundidades distintas. El movimiento es sólo de scroll, sutil y desactivable con `prefers-reduced-motion`; no se aplica a cards ni reemplaza el hero operativo.
+
+`dist/fondo-nebulosa-violeta.png` se prueba en metodología como fondo de sección; sus pasos usan una superficie glass translúcida con blur y contraste para mantener la lectura.
+
+La biblioteca operativa vigente es V5.4: `dist/brand/robots/webp` contiene 22 ilustraciones transparentes, `dist/brand/backgrounds` los cuatro fondos, `dist/brand/gifs` las animaciones y `dist/brand/flows` los vectores ampliados. El acceso de revisión es `/admin.html` con gate local; `/recursos.html` queda deprecado y redirige. Las ilustraciones V5.4 se usan sólo cuando agregan significado; el hero y los flujos tienen prioridad narrativa.
 
 ## Mapa de estados
 
@@ -36,3 +53,14 @@ El pack contiene una hero especial, 22 estados útiles y 2 reservas, derivados d
 | `state-24` | Pausa para pensar | Reserva para futuras iteraciones |
 
 Las imágenes se sirven con texto alternativo contextual. No repetir el mismo estado dentro de una pantalla ni usarlo para reemplazar una explicación textual. La portada, los servicios, la metodología, los casos y el contacto distribuyen el pack según la intención del visitante. Las cards de experiencia laboral y el bloque de foto de perfil no usan ilustraciones.
+
+## Mapa cósmico por contexto
+
+| Contexto | IDs recomendados |
+| --- | --- |
+| Estrategia y planificación | `07-arquitectura`, `11-planificacion`, `13-objetivos` |
+| Integración y automatización | `08-integracion`, `04-automatizacion`, `22-flujo-de-tareas` |
+| IA y datos | `02-ideas`, `21-datos`, `18-producto-digital` |
+| Validación y aprendizaje | `05-validacion`, `06-exploracion`, `10-optimizacion` |
+| Entrega y resultados | `14-lanzamiento`, `15-resultados`, `17-soluciones` |
+| Comunicación y colaboración | `20-conversacion`, `12-colaboracion`, `01-orquestacion` |
