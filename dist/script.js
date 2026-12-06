@@ -410,7 +410,7 @@ const mountHorizontalSlider = (track, label) => {
 };
 
 mountHorizontalSlider(document.querySelector('.case-grid--experience'), 'experiencias');
-mountHorizontalSlider(document.querySelector('.service-grid.commercial-services'), 'servicios');
+if (!window.matchMedia('(min-width: 1600px)').matches) mountHorizontalSlider(document.querySelector('.service-grid.commercial-services'), 'servicios');
 mountHorizontalSlider(document.querySelector('.approach-carousel ol'), 'pasos de la metodología');
 
 const experienceSection = document.querySelector('#work');

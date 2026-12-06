@@ -737,6 +737,9 @@ body>.site-header{width:100%!important;max-width:none;padding-inline:max(2rem,ca
   body:not(.case-page){padding-bottom:0}
 }
 @media(min-width:900px){#approach .approach-carousel ol{overflow-x:visible;scroll-snap-type:none}#approach .approach-carousel li{flex:1 1 0!important;min-width:0;margin-right:clamp(.75rem,1.6vw,1.5rem)!important}#approach .approach-carousel li:last-child{margin-right:0!important}}
+.commercial-services .service-icon{display:none!important}
+.commercial-services .service-card-top{gap:.1rem!important}
+@media(min-width:1600px){#services .service-grid.commercial-services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;overflow:visible;padding:0;margin:1.5rem 0 0}#services .service-grid.commercial-services .service-card{min-width:0!important;flex:none!important;width:auto!important}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
