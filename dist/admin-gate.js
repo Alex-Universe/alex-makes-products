@@ -4,6 +4,10 @@
   const header = document.querySelector('.site-header');
   if (header) {
     header.innerHTML = '<a class="brand" href="/"><span>Alex</span> Makes Products</a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="material-symbols-outlined" aria-hidden="true">menu</span><span class="sr-only">Abrir menú</span></button><nav id="main-nav" aria-label="Navegación principal"><a class="nav-link" href="/#services" aria-label="Servicios"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span><span>Servicios</span></a><a class="nav-link" href="/#projects" aria-label="Casos"><span class="material-symbols-outlined" aria-hidden="true">folder</span><span>Casos</span></a><a class="nav-link" href="/sobre-mi" aria-label="Sobre mí"><span class="material-symbols-outlined" aria-hidden="true">person</span><span>Sobre mí</span></a><a class="nav-link header-cta" href="/#contact" aria-label="Contame tu proyecto"><span class="material-symbols-outlined" aria-hidden="true">mail</span><span>Contame tu proyecto</span></a><a class="nav-link" href="/admin.html" aria-label="Biblioteca visual" aria-current="page"><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span><span>Biblioteca</span></a></nav>';
+    const cta = header.querySelector('.header-cta');
+    cta?.setAttribute('aria-label', 'Hablemos');
+    const ctaLabel = cta?.querySelector('span:last-child');
+    if (ctaLabel) ctaLabel.textContent = 'Hablemos';
     const menu = header.querySelector('.menu-toggle');
     const navigation = header.querySelector('#main-nav');
     menu?.addEventListener('click', () => { const isOpen = navigation.classList.toggle('open'); menu.setAttribute('aria-expanded', String(isOpen)); });

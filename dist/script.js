@@ -167,8 +167,7 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
   casesSection?.remove();
   const casesNav = document.querySelector('#main-nav a[aria-label="Casos"]');
   if (casesNav) casesNav.href = '/bolboy.html';
-  const caseCta = document.querySelector('.hero-actions a.secondary');
-  if (caseCta) caseCta.href = '/bolboy.html';
+  document.querySelector('.hero-actions a.secondary')?.remove();
   // Iconos conservados en CTAs de servicios.
   document.querySelector('#services .commercial-services a[href="/bolboy.html"]')?.closest('p')?.remove();
   const caseBanner = document.createElement('a');
@@ -308,6 +307,11 @@ document.querySelectorAll('.site-footer').forEach((footer) => {
   }
 });
 document.querySelectorAll('.site-header nav a[href*="recursos"]').forEach(link => link.remove());
+document.querySelectorAll('.site-header .header-cta').forEach(link => {
+  link.setAttribute('aria-label', 'Hablemos');
+  const label = link.querySelector('span:last-child');
+  if (label) label.textContent = 'Hablemos';
+});
 
 menu?.addEventListener('click', () => {
   const isOpen = navigation.classList.toggle('open');
