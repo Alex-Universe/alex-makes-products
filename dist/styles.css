@@ -731,6 +731,11 @@ body>.site-header{width:100%!important;max-width:none;padding-inline:max(2rem,ca
 #approach .approach-visual{grid-column:2;grid-row:1;align-self:start;justify-self:end;max-width:220px;margin:0;filter:drop-shadow(0 12px 24px rgba(102,55,230,.32))}
 #approach .approach-carousel{margin-top:1.5rem!important}
 #approach .approach-flow-illustration{margin:0 auto 1.2rem;object-position:center;filter:brightness(1.35) saturate(1.35) drop-shadow(0 8px 16px rgba(182,154,255,.42));opacity:1}
+#approach .approach-copy h2{max-width:620px}
+#approach .approach-cta{display:inline-flex;margin-top:1.25rem}
+#approach .approach-carousel{width:100%!important}
+#approach .approach-carousel ol{gap:clamp(1rem,2vw,2rem)!important}
+#approach .approach-carousel li{margin-right:0!important}
 @media(max-width:760px){#approach .approach-carousel{width:90%}#approach .approach-carousel li{flex-basis:220px!important;margin-right:1.25rem!important}}
 @media(max-width:760px){#approach .approach-header{grid-template-columns:1fr!important;align-items:start;gap:.75rem}#approach .approach-copy{grid-column:1;grid-row:2}#approach .approach-visual{grid-column:1;grid-row:1;max-width:160px;margin:0 auto;justify-self:center}#approach .approach-carousel{margin-top:1rem!important}}
 @media(max-width:760px){
