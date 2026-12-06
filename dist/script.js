@@ -193,6 +193,13 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
     approachSteps.insertAdjacentHTML('beforeend', '<li><span class="approach-icon material-symbols-outlined" aria-hidden="true">bar_chart</span><b>Medir</b><span>Combinar señales de uso, feedback y operación para separar interés de impacto.</span></li><li><span class="approach-icon material-symbols-outlined" aria-hidden="true">sync</span><b>Iterar</b><span>Mejorar la solución, automatizar lo repetible y decidir el siguiente aprendizaje.</span></li>');
   }
   document.querySelectorAll('#approach .approach-carousel > ol > li .support-illustration').forEach(image => image.remove());
+  replaceFlowScenes('#approach .approach-carousel > ol > li', [
+    ['02_descubrimiento', 'Flujo vectorial de descubrimiento'],
+    ['04_organizacion', 'Flujo vectorial de hipótesis'],
+    ['12_validacion', 'Flujo vectorial de validación'],
+    ['09_datos', 'Flujo vectorial de medición'],
+    ['16_mejora', 'Flujo vectorial de iteración']
+  ]);
   const approachIcons = ['groups', 'lightbulb', 'science', 'bar_chart', 'sync'];
   document.querySelectorAll('#approach .approach-icon').forEach((icon, index) => { icon.textContent = approachIcons[index] || 'auto_awesome'; });
   const approachContent = [

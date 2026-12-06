@@ -717,6 +717,14 @@ html{scroll-padding-top:clamp(64px,7vw,88px)}
 #approach .approach-icon{display:grid!important;place-items:center;width:54px;height:54px;margin:.35rem 0 1rem;border-radius:50%;background:rgba(182,154,255,.16);color:#b69aff;font-size:1.65rem}
 #approach .approach-carousel li b{align-self:flex-start!important;margin:.1rem 0 .45rem!important;color:#f5f2ff;font-size:clamp(1.05rem,1.45vw,1.25rem)!important;text-align:left!important}
 #approach .approach-carousel li>span:last-child{margin:0!important;color:#c4badb;font-size:.92rem;line-height:1.45}
+#approach .approach-carousel{margin-inline:0!important}
+#approach .approach-carousel ol{gap:0!important;scrollbar-width:none!important}
+#approach .approach-carousel ol::-webkit-scrollbar{display:none;width:0;height:0}
+#approach .approach-carousel li{flex:0 0 min(220px,24vw)!important;padding-inline:0!important;margin-right:clamp(1.25rem,3vw,2.5rem)!important}
+#approach .approach-carousel li .approach-icon{display:none!important}
+#approach .approach-flow-illustration{display:block;width:72px;height:56px;margin:0 0 1.2rem;object-fit:contain;object-position:left center;filter:drop-shadow(0 8px 14px rgba(102,55,230,.2))}
+#approach .approach-carousel .slider-arrow{display:none!important}
+@media(max-width:760px){#approach .approach-carousel li{flex-basis:220px!important;margin-right:1.25rem!important}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
