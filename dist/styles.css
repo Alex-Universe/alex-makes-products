@@ -736,6 +736,7 @@ body>.site-header{width:100%!important;max-width:none;padding-inline:max(2rem,ca
   body:not(.case-page) #content,body:not(.case-page) .site-footer{width:100%;margin-inline:auto}
   body:not(.case-page){padding-bottom:0}
 }
+@media(min-width:900px){#approach .approach-carousel ol{overflow-x:visible;scroll-snap-type:none}#approach .approach-carousel li{flex:1 1 0!important;min-width:0;margin-right:clamp(.75rem,1.6vw,1.5rem)!important}#approach .approach-carousel li:last-child{margin-right:0!important}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
