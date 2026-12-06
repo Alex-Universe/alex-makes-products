@@ -459,6 +459,7 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:2px sol
 .profile-socials a{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;color:var(--violet);text-decoration:none;transition:background-color .2s ease,color .2s ease}
 .profile-socials a:hover,.profile-socials a:focus-visible{background:var(--lavender);color:var(--ink)}
 .profile-socials .material-symbols-outlined{font-size:20px}
+.profile-socials svg{display:block;width:20px;height:20px}
 @media(max-width:760px){.bio-profile .profile-socials{grid-column:2;margin-top:.55rem}.profile-teaser .profile-socials{margin-top:.25rem}}
 
 /* Layout rule: pair text and profile at opposite edges on wide screens. */
@@ -674,6 +675,7 @@ body main>#approach{background-image:none!important}
 /* Canonical 3D parallax scene: clip outside, preserve depth inside. */
 body:has(.cosmic-viewport){isolation:isolate}
 .cosmic-viewport{position:absolute;inset:0 0 auto;height:var(--story-height,100%);overflow:hidden;pointer-events:none;z-index:0;background:#100d1f}
+.cosmic-viewport::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("bg/capa-estrellas.png") center top / min(100%,941px) auto repeat}
 .cosmic-bg{position:absolute;inset:0;height:100%;overflow:visible;perspective:1100px;perspective-origin:50% 38%;transform-style:preserve-3d;transform:translate3d(0,var(--camera-y,0px),0) rotateX(var(--camera-rx,0deg)) rotateY(var(--camera-ry,0deg));transform-origin:50% 38%;background:radial-gradient(ellipse 80% 28% at 55% 6%,#24134c 0%,transparent 100%),radial-gradient(ellipse 85% 30% at 45% 56%,#1c1241 0%,transparent 100%),#100d1f;will-change:transform}
 .cosmic-layer{position:absolute!important;inset:auto!important;top:var(--layer-top,0px)!important;left:50%!important;width:min(100%,1100px)!important;height:auto!important;aspect-ratio:4 / 7;background-position:center;background-size:100% 100%;transform:translate3d(calc(-50% + var(--px,0px)),calc(var(--py,0px) + var(--sy,0px)),var(--pz,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--scale,1));transform-style:preserve-3d;transform-origin:center;backface-visibility:hidden;will-change:transform}
 .cosmic-layer:nth-child(1){width:100%!important;min-height:1100px;opacity:.72;mask-image:linear-gradient(to bottom,#000 0%,#000 42%,transparent 88%)}
@@ -741,8 +743,44 @@ body>.site-header{width:100%!important;max-width:none;padding-inline:max(2rem,ca
   body:not(.case-page){padding-bottom:0}
 }
 @media(min-width:900px){#approach .approach-carousel ol{overflow-x:visible;scroll-snap-type:none}#approach .approach-carousel li{flex:1 1 0!important;min-width:0;margin-right:clamp(.75rem,1.6vw,1.5rem)!important}#approach .approach-carousel li:last-child{margin-right:0!important}}
+#approach .approach-carousel li{height:auto!important;grid-template-rows:auto auto 1fr!important;row-gap:.4rem}
+#approach .approach-flow-illustration{width:100%;height:auto;aspect-ratio:4/3;margin:0;object-fit:contain}
 .commercial-services .service-icon{display:none!important}
 .commercial-services .service-card-top{gap:.1rem!important}
+/* Commercial home additions use the existing dark surfaces and type scale. */
+body:has(.cosmic-viewport) main > section{order:0!important}
+#top.hero{width:100%;max-width:none;min-height:0;margin:0;padding-block:3rem;padding-inline:max(2rem,calc((100% - var(--content))/2 + 2rem));background-color:var(--paper)!important;background-image:url("bg/hero-nebulosa.png")!important;background-position:center!important;background-size:min(100%,1672px) auto!important;background-repeat:no-repeat!important}
+#top.hero::before{display:none}
+body:has(.cosmic-viewport) .cosmic-bg{display:none}
+@media(max-width:760px){#top.hero{padding-inline:1rem;background-size:auto min(100%,941px)!important}}
+#top p.hero-subtitle{max-width:58ch;margin:0 0 1.5rem;color:#e2dbf4;font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.5}
+.hero-note,.contact-note{color:#e2dbf4;font-size:.95rem}
+#top .hero-note{display:inline-flex;align-items:center;gap:.6rem;margin:0;padding:.55rem .85rem;border:1px solid #806bb2;border-radius:12px;background:#1c1533;color:#f5f2ff;font-size:.9rem;font-weight:500}
+#top .hero-note::before{content:"✦";color:#c1adff;font-size:1.1rem}
+.needs.section{padding-top:2.5rem}
+@media(max-width:760px){#top.hero{padding-block:2.5rem 1rem}#top .hero-subtitle{grid-row:3}#top .hero-note{grid-row:4;justify-self:start;margin-bottom:1.5rem}#top .hero-visual{grid-row:5;margin-bottom:0}.needs.section{padding-top:2rem}}
+.needs-grid,.difference-grid,.projects .project-grid{display:grid;gap:1rem;margin-top:1.5rem}
+.needs-grid,.projects .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.difference-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.needs-grid article,.difference-grid article,.projects .project-card{min-width:0;padding:1.5rem;border-radius:12px;background:#1c1533}
+.needs-grid article{display:flex;flex-direction:column;align-items:flex-start}
+.needs-grid article .button{margin-top:auto}
+.needs-grid h3,.difference-grid h3{margin:0 0 .7rem}
+.needs-grid p,.difference-grid p,.section-intro,.approach-closing,.projects p{color:#e2dbf4;line-height:1.6}
+.difference-grid .material-symbols-outlined{color:#c8b2ff;font-size:2rem;margin-bottom:.75rem}
+#services .service-grid.commercial-services .service-card{height:auto}
+#services .service-grid.commercial-services .service-card p.service-examples{color:#e2dbf4!important;font-size:.9rem;line-height:1.5}
+.service-card[id]{scroll-margin-top:7rem}
+.case-product-image{display:block;width:100%;max-height:230px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:1rem}
+.faq-list{max-width:850px;margin:1.5rem auto 0}
+.faq details{background:#1c1533;border-radius:12px;margin:.75rem 0;padding:0 1.25rem}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:56px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:1.5rem;color:#c8b2ff}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin:0;padding:0 0 1.25rem;color:#e2dbf4;line-height:1.6}
+.faq summary:focus-visible,.needs a:focus-visible,.difference a:focus-visible{outline:3px solid #f5f2ff;outline-offset:4px}
+@media(max-width:760px){.needs-grid,.difference-grid,.projects .project-grid{grid-template-columns:1fr}#top p.hero-subtitle{max-width:100%}.needs-grid article,.difference-grid article,.projects .project-card{padding:1.25rem}}
 @media(min-width:1600px){#services .service-grid.commercial-services{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;overflow:visible;padding:0;margin:1.5rem 0 0}#services .service-grid.commercial-services .service-card{min-width:0!important;flex:none!important;width:auto!important}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */

@@ -20,5 +20,8 @@
         <button class="button secondary" type="button" data-skip-details>Omitir</button>
       </form>
     </div></div>`;
-  document.querySelectorAll('[data-contact-component]').forEach(host => { host.innerHTML = template; });
+  document.querySelectorAll('[data-contact-component]').forEach(host => {
+    host.innerHTML = template;
+    if (host.closest('#contact')) host.querySelector('.contact-submit').textContent = 'Evaluar mi proyecto';
+  });
 })();

@@ -59,6 +59,10 @@ Fuente de verdad práctica para modificar el sitio. Antes de diseñar una secci�
 
 ## Regla de cambio
 
+- La home incluye opciones de necesidades en dos tarjetas, una propuesta diferencial de tres columnas y preguntas frecuentes con elementos nativos `details/summary`; en móvil las tarjetas se apilan. Los casos se presentan después de las cuatro etapas de metodología.
+- La capa transparente de estrellas proporcionada se repite sobre el color base de la home, sin interceptar interacciones ni ampliar el archivo más allá de su resolución original.
+- El hero ocupa todo el ancho y usa la nebulosa proporcionada sobre la misma base oscura, sin ampliarla por encima de su resolución original; su contenido conserva la alineación general del sitio.
+
 1. Inspeccionar el componente existente y sus variantes responsive antes de agregar código o estilos.
 2. Cambiar contenido o extender clases existentes con la mínima variación necesaria. Evitar crear una segunda implementación para el mismo patrón.
 3. Verificar escritorio, móvil, teclado, foco, textos accesibles y movimiento reducido. Si cambia un patrón reutilizable, actualizar este catálogo y registrar la decisión.

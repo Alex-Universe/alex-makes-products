@@ -6,6 +6,10 @@ node_modules/
 dist/
 !dist/
 dist/*
+!dist/bg/
+dist/bg/*
+!dist/bg/capa-estrellas.png
+!dist/bg/hero-nebulosa.png
 !dist/flujo-operativo-v4.gif
 !dist/cosmic-library.js
 !dist/admin.html

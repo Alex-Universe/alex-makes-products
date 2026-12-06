@@ -47,6 +47,14 @@ function createProfileIdentity() {
   const profile = document.createElement('div');
   profile.className = 'bio-profile';
   profile.innerHTML = '<img src="alex-profile.jpg" alt="Alex Sánchez" width="96" height="96" loading="lazy"><strong>Alex Sánchez</strong><p><span>Product Lead | AI Product Builder</span><span>Product Strategy &amp; Automation</span></p><div class="profile-socials" aria-label="Redes de Alex"><a href="mailto:alexsan227@gmail.com" aria-label="Email" title="Email"><span class="material-symbols-outlined" aria-hidden="true">mail</span></a><a href="https://www.linkedin.com/in/alexnocode" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="material-symbols-outlined" aria-hidden="true">badge</span></a><a href="https://github.com/Alex-Universe/alex-makes-products" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><span class="material-symbols-outlined" aria-hidden="true">code</span></a><a href="https://wa.me/541172044570" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><span class="material-symbols-outlined" aria-hidden="true">chat</span></a></div>';
+  const icons = {
+    LinkedIn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 3H3.55A.55.55 0 0 0 3 3.55v16.9c0 .3.25.55.55.55h16.9c.3 0 .55-.25.55-.55V3.55A.55.55 0 0 0 20.45 3ZM8.34 18.34H5.65v-8.65h2.69v8.65ZM7 8.51a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12Zm11.35 9.83h-2.68v-4.21c0-1-.02-2.28-1.39-2.28-1.4 0-1.61 1.09-1.61 2.21v4.28H9.99v-8.65h2.58v1.18h.04c.36-.68 1.24-1.39 2.55-1.39 2.73 0 3.23 1.8 3.23 4.13v4.73Z"/></svg>',
+    GitHub: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.16c-3.12.68-3.78-1.33-3.78-1.33-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.15 1.72 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.7-1.5-2.49-.28-5.11-1.24-5.11-5.53 0-1.22.43-2.22 1.15-3-.12-.28-.5-1.42.1-2.96 0 0 .94-.3 3.08 1.14a10.72 10.72 0 0 1 5.6 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3.01 0 4.3-2.63 5.24-5.13 5.52.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>',
+    WhatsApp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.91 9.91 0 0 0-8.58 14.87L2 22l5.27-1.38A9.96 9.96 0 1 0 12.04 2Zm0 18.11a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.12 8.12 0 1 1 6.92 3.84Zm4.46-6.07c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.8-.2-.47-.4-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01 0 1.18.86 2.33.98 2.49.12.16 1.69 2.58 4.1 3.62.58.25 1.03.4 1.38.51.58.19 1.1.16 1.52.1.46-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>'
+  };
+  Object.entries(icons).forEach(([name, svg]) => {
+    profile.querySelector(`a[aria-label="${name}"]`).innerHTML = svg;
+  });
   return profile;
 }
 
@@ -55,7 +63,6 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
   const heroTitle = document.querySelector('#top h1');
   const servicesTitle = document.querySelector('#services h2');
   if (heroEyebrow) heroEyebrow.textContent = 'TU SOCIO DE PRODUCTO Y TECNOLOGÍA';
-  if (servicesTitle) servicesTitle.textContent = 'Construir. Mejorar. Resolver.';
 
   const hero = document.querySelector('#top');
   if (hero && heroTitle) {
@@ -121,67 +128,16 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
       container.prepend(image);
     });
   };
-  // Servicios: sin robots, cards simples en slider.
-  const casesSection = document.querySelector('#projects');
-  casesSection?.remove();
-  const casesNav = document.querySelector('#main-nav a[aria-label="Casos"]');
-  if (casesNav) casesNav.href = '/bolboy.html';
-  document.querySelector('.hero-actions a.secondary')?.remove();
-  // Iconos conservados en CTAs de servicios.
-  document.querySelector('#services .commercial-services a[href="/bolboy.html"]')?.closest('p')?.remove();
-  const caseBanner = document.createElement('a');
-  caseBanner.className = 'case-banner';
-  caseBanner.href = '/bolboy.html';
-  caseBanner.innerHTML = '<span><small>CASO REAL · SPORTS TECH</small><strong>Bolboy: una plataforma para ordenar clases, pagos y seguimiento.</strong></span><span class="case-banner-link">Ver caso <span aria-hidden="true">↗</span></span>';
-  document.querySelector('#services')?.after(caseBanner);
   const contactPitch = document.querySelector('#contact .contact-pitch');
   if (contactPitch) {
     contactPitch.querySelectorAll('.support-illustration').forEach(image => image.remove());
-    // contact visual removed by request
-    const contactHeading = contactPitch.querySelector('h2');
-    const contactDescription = contactPitch.querySelector('h2 + img + p');
-    if (contactHeading) contactHeading.textContent = 'Contame qué querés resolver, simplificar o construir.';
-    contactDescription?.remove();
   }
-  const approachSteps = document.querySelector('#approach .approach-carousel > ol');
-  const approachCopy = document.querySelector('#approach .approach-copy');
-  if (approachCopy) {
-    approachCopy.innerHTML = '<p class="eyebrow">METODOLOGÍA DE PRODUCTO + IA</p><h2>Construí con evidencia, paso a paso.</h2><p class="approach-intro">La metodología conecta estrategia, diseño y tecnología en un proceso continuo: se parte de un problema real, se formula una hipótesis y se la pone a prueba. La IA acelera la exploración y la ejecución, pero las decisiones se sostienen en las señales de uso, negocio y operación.</p>';
-  }
-  if (approachSteps && approachSteps.children.length === 3) {
-    approachSteps.insertAdjacentHTML('beforeend', '<li><span class="approach-icon material-symbols-outlined" aria-hidden="true">bar_chart</span><b>Medir</b><span>Combinar señales de uso, feedback y operación para separar interés de impacto.</span></li><li><span class="approach-icon material-symbols-outlined" aria-hidden="true">sync</span><b>Iterar</b><span>Mejorar la solución, automatizar lo repetible y decidir el siguiente aprendizaje.</span></li>');
-  }
-  document.querySelectorAll('#approach .approach-carousel > ol > li .support-illustration').forEach(image => image.remove());
   replaceFlowScenes('#approach .approach-carousel > ol > li', [
     ['02_descubrimiento', 'Flujo vectorial de descubrimiento'],
-    ['04_organizacion', 'Flujo vectorial de hipótesis'],
+    ['04_organizacion', 'Flujo vectorial de organización'],
     ['12_validacion', 'Flujo vectorial de validación'],
-    ['09_datos', 'Flujo vectorial de medición'],
-    ['16_mejora', 'Flujo vectorial de iteración']
+    ['14_entrega', 'Flujo vectorial de entrega']
   ]);
-  const approachIcons = ['groups', 'lightbulb', 'science', 'bar_chart', 'sync'];
-  document.querySelectorAll('#approach .approach-icon').forEach((icon, index) => { icon.textContent = approachIcons[index] || 'auto_awesome'; });
-  const approachContent = [
-    ['Descubrir', 'Entender a las personas, el problema, el contexto operativo y las restricciones reales.'],
-    ['Hipótesis', 'Definir qué cambio puede generar valor, para quién y cómo sabremos si funcionó.'],
-    ['Validar', 'Probar con prototipos, flujos o automatizaciones pequeñas antes de escalar la inversión.'],
-    ['Medir', 'Combinar señales de uso, feedback y operación para separar interés de impacto.'],
-    ['Iterar', 'Mejorar la solución, automatizar lo repetible y decidir el siguiente aprendizaje.']
-  ];
-  document.querySelectorAll('#approach .approach-carousel > ol > li').forEach((step, index) => {
-    const content = approachContent[index];
-    if (!content) return;
-    const title = step.querySelector('b');
-    const description = step.querySelector('span:last-child');
-    if (title) title.textContent = content[0];
-    if (description) description.textContent = content[1];
-  });
-  const profileTeaser = document.querySelector('.profile-teaser');
-  if (profileTeaser) {
-    profileTeaser.id = 'about';
-    profileTeaser.innerHTML = '<span id="work" class="sr-only"></span><div class="profile-teaser-copy"><p class="eyebrow">SOBRE MÍ</p><h2>De procesos complejos a productos digitales</h2><p>Más de 12 años conectando negocio y tecnología en educación, viajes y telecomunicaciones.</p><a class="button secondary profile-teaser-link" href="/sobre-mi">Sobre mí <span aria-hidden="true">↗</span></a></div>';
-    profileTeaser.append(createProfileIdentity());
-  }
 }
 
 if (location.pathname.endsWith('/bolboy.html')) {
@@ -348,17 +304,6 @@ const mountHorizontalSlider = (track, label) => {
   };
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  if (label === 'pasos de la metodología') {
-    let looping = false;
-    track.addEventListener('scroll', () => {
-      if (looping) return;
-      const max = track.scrollWidth - track.clientWidth;
-      if (max > 0 && track.scrollLeft >= max - 2) {
-        looping = true;
-        requestAnimationFrame(() => { track.scrollTo({ left: 0, behavior: 'auto' }); looping = false; });
-      }
-    }, { passive: true });
-  }
   track.addEventListener('keydown', (event) => {
     if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
@@ -578,9 +523,6 @@ if (location.hostname === 'alexmakesproducts.com' && typeof window.clarity !== '
 }
 const track = name => { if (typeof window.clarity === 'function') window.clarity('event', name); };
 document.querySelectorAll('a[href$="#contact"]').forEach(link => link.addEventListener('click', () => track('contact_click')));
-document.querySelectorAll('#contact .contact-pitch > p:last-child').forEach(copy => {
-  copy.textContent = 'Revisamos tu operación, detectamos oportunidades y definimos un próximo paso concreto.';
-});
 document.querySelectorAll('[data-contact-flow]').forEach(container => {
   const form = container.querySelector('.contact-form');
   const success = container.querySelector('[data-contact-success]');
@@ -659,7 +601,7 @@ document.querySelectorAll('#services .service-card[data-href]').forEach((card) =
   const hero = document.querySelector('#top');
   const heroVisual = hero?.querySelector('.hero-visual');
   const services = document.querySelector('#services');
-  const bolboy = document.querySelector('.case-banner');
+  const bolboy = document.querySelector('#projects');
   const approach = document.querySelector('#approach');
   const contact = document.querySelector('#contact');
   let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
