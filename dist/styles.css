@@ -705,6 +705,10 @@ body>.site-header{position:sticky!important;top:0;z-index:60;width:min(100%,var(
 html{scroll-padding-top:clamp(64px,7vw,88px)}
 @media(max-width:760px){body>.site-header{width:100%;min-height:64px}}
 @media(prefers-reduced-transparency:reduce){body>.site-header{background:var(--paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* Metodología: un solo track horizontal, sin wrap. */
+#approach .approach-carousel ol{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin}
+#approach .approach-carousel li{flex:0 0 clamp(250px,28vw,320px);scroll-snap-align:start}
+@media(max-width:760px){#approach .approach-carousel ol{gap:.9rem;margin-inline:-.25rem;padding-inline:.25rem}#approach .approach-carousel li{flex-basis:min(82vw,300px)}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
