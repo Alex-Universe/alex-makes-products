@@ -389,6 +389,17 @@ const mountHorizontalSlider = (track, label) => {
   };
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
+  if (label === 'pasos de la metodología') {
+    let looping = false;
+    track.addEventListener('scroll', () => {
+      if (looping) return;
+      const max = track.scrollWidth - track.clientWidth;
+      if (max > 0 && track.scrollLeft >= max - 2) {
+        looping = true;
+        requestAnimationFrame(() => { track.scrollTo({ left: 0, behavior: 'auto' }); looping = false; });
+      }
+    }, { passive: true });
+  }
   track.addEventListener('keydown', (event) => {
     if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
