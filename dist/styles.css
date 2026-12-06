@@ -709,6 +709,10 @@ html{scroll-padding-top:clamp(64px,7vw,88px)}
 #approach .approach-carousel ol{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin}
 #approach .approach-carousel li{flex:0 0 clamp(250px,28vw,320px);scroll-snap-align:start}
 @media(max-width:760px){#approach .approach-carousel ol{gap:.9rem;margin-inline:-.25rem;padding-inline:.25rem}#approach .approach-carousel li{flex-basis:min(82vw,300px)}}
+#approach .approach-carousel li b{font-size:clamp(1rem,1.5vw,1.2rem)!important;line-height:1.2}
+#approach .approach-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,280px);align-items:center;gap:2rem}
+#approach .approach-visual{width:100%;max-width:280px;justify-self:end;object-fit:contain;filter:drop-shadow(0 14px 26px rgba(102,55,230,.2))}
+@media(max-width:760px){#approach .approach-header{grid-template-columns:1fr;gap:1rem}#approach .approach-visual{max-width:180px;justify-self:start;order:-1}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}

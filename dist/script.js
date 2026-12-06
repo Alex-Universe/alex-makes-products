@@ -195,7 +195,6 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
     ['09_datos', 'Flujo de medición y señales'],
     ['16_mejora', 'Flujo de iteración y mejora']
   ]);
-  document.querySelector('#approach .approach-visual')?.remove();
   document.querySelectorAll('#approach .approach-icon').forEach(icon => icon.remove());
   const profileTeaser = document.querySelector('.profile-teaser');
   if (profileTeaser) {
