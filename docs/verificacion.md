@@ -89,3 +89,10 @@ Fecha: 3 de diciembre de 2026. Alcance: local.
 - Metodología: cards sin borde superior, separación fluida entre pasos y ancho completo del contenedor disponible.
 - Verificación técnica: `node --check dist/script.js`, `npm test` (5 pruebas) y `git diff --check` aprobados.
 - Responsive pendiente de captura visual final en 320px, 768px, 1365px y 1920px; no se modificaron recursos binarios para evitar pérdida de calidad.
+
+### SEO y eventos de contacto · 6 dic. 2026
+
+- Las páginas públicas conservan title, description, canonical, Open Graph, Twitter y JSON-LD; no existen tags especiales de GPT o Gemini: esos agentes consumen HTML, robots, sitemap y datos estructurados estándar.
+- Home y `/sobre-mi` declaran `robots=index, follow`; admin y recursos siguen fuera de indexación.
+- Clarity registra `contact_click`, `contact_started`, `contact_submitted` y `contact_sent`; el formulario de Bolboy también carga el mismo tag en producción.
+- El formulario usa textos guía en nombre, email y mensaje, y elimina la ayuda redundante de WhatsApp.

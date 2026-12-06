@@ -573,8 +573,14 @@ if (experienceStory && experienceCards.length) {
   });
 }
 
+if (location.hostname === 'alexmakesproducts.com' && typeof window.clarity !== 'function') {
+  ((c, l, a, r, i, t, y) => { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = `https://www.clarity.ms/tag/${i}`; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', 'zgo63g6cdp');
+}
 const track = name => { if (typeof window.clarity === 'function') window.clarity('event', name); };
 document.querySelectorAll('a[href$="#contact"]').forEach(link => link.addEventListener('click', () => track('contact_click')));
+document.querySelectorAll('#contact .contact-pitch > p:last-child').forEach(copy => {
+  copy.textContent = 'Revisamos tu operación, detectamos oportunidades y definimos un próximo paso concreto.';
+});
 document.querySelectorAll('[data-contact-flow]').forEach(container => {
   const form = container.querySelector('.contact-form');
   const success = container.querySelector('[data-contact-success]');
@@ -591,7 +597,7 @@ document.querySelectorAll('[data-contact-flow]').forEach(container => {
     if (!form.reportValidity()) return;
     const values = Object.fromEntries(new FormData(form));
     if (!values.name.trim() || !values.message.trim()) { status.textContent = 'Completá los campos obligatorios.'; return; }
-    inFlight = true; submit.disabled = true; status.textContent = 'Enviando consulta…';
+    inFlight = true; submit.disabled = true; status.textContent = 'Enviando consulta…'; track('contact_submitted');
     try {
       const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...values, requestId }) });
       if (!response.ok) throw new Error('save failed');
@@ -599,7 +605,7 @@ document.querySelectorAll('[data-contact-flow]').forEach(container => {
       if (!result.ok || !result.recordId || !result.proof) throw new Error('invalid response');
       saved = result;
       sessionStorage.removeItem('contact-request-id');
-      track('lead_saved');
+      track('contact_sent');
       form.hidden = true; success.hidden = false; success.focus();
     } catch { status.textContent = 'No pudimos enviar tu consulta. Tus datos siguen acá; probá de nuevo.'; }
     finally { inFlight = false; submit.disabled = false; }

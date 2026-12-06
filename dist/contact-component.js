@@ -1,11 +1,10 @@
 (() => {
   const template = `<div class="contact-flow" data-contact-flow data-clarity-mask="true">
     <form class="contact-form" novalidate>
-      <label>Nombre y apellido<input name="name" autocomplete="name" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email" required></label>
-      <label>WhatsApp (opcional)<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+54 11 1234 5678" aria-describedby="phone-help"></label>
-      <small id="phone-help">Incluí el código de país, por ejemplo +54 o +57.</small>
-      <label>Mensaje<textarea name="message" rows="5" required></textarea></label>
+      <label>Nombre y apellido<input name="name" autocomplete="name" placeholder="Ej.: Alex Sánchez" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="Ej.: alex@tuempresa.com" required></label>
+      <label>WhatsApp (opcional)<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+54 11 1234 5678"></label>
+      <label>Mensaje<textarea name="message" rows="5" required placeholder="Ej.: quiero ordenar pedidos, automatizar reportes o validar una idea."></textarea></label>
       <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       <button class="button primary contact-submit" type="submit">Enviar consulta</button>
     </form>
