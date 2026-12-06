@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#100D1F"/><stop offset="1" stop-color="#1B1440"/></linearGradient>
+    <style>
+      .line{stroke:#B69AFF;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .node{fill:#2A1D57;stroke:#B69AFF;stroke-width:3}
+      .label{font:600 20px Roboto,Arial,sans-serif;fill:#F5F2FF;text-anchor:middle}
+      .sub{font:400 14px Roboto,Arial,sans-serif;fill:#D5CBFF;text-anchor:middle}
+    </style>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#B69AFF"/></marker>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" rx="24"/>
+  <rect x="60" y="175" width="150" height="90" rx="18" class="node"/>
+  <rect x="325" y="175" width="150" height="90" rx="18" class="node"/>
+  <rect x="590" y="175" width="150" height="90" rx="18" class="node"/>
+  <path d="M210 220h115M475 220h115" class="line" marker-end="url(#a)"/>
+  <text x="135" y="210" class="label">Sistema A</text><text x="135" y="232" class="sub">ventas</text>
+  <text x="400" y="210" class="label">Integración</text><text x="400" y="232" class="sub">reglas + mapeo</text>
+  <text x="665" y="210" class="label">Sistema B</text><text x="665" y="232" class="sub">operación</text>
+</svg>

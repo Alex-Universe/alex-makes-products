@@ -1,0 +1,225 @@
+{
+  "version": "5.4",
+  "recursos": [
+    {
+      "id": "01-orquestacion",
+      "concepto": "orquestacion",
+      "alt": "Robot violeta representando orquestacion",
+      "png": "png/01-orquestacion.png",
+      "webp": "webp/01-orquestacion.webp",
+      "ancho": 417,
+      "alto": 211,
+      "transparencia": true
+    },
+    {
+      "id": "02-ideas",
+      "concepto": "ideas",
+      "alt": "Robot violeta representando ideas",
+      "png": "png/02-ideas.png",
+      "webp": "webp/02-ideas.webp",
+      "ancho": 238,
+      "alto": 220,
+      "transparencia": true
+    },
+    {
+      "id": "03-desarrollo",
+      "concepto": "desarrollo",
+      "alt": "Robot violeta representando desarrollo",
+      "png": "png/03-desarrollo.png",
+      "webp": "webp/03-desarrollo.webp",
+      "ancho": 245,
+      "alto": 210,
+      "transparencia": true
+    },
+    {
+      "id": "04-automatizacion",
+      "concepto": "automatizacion",
+      "alt": "Robot violeta representando automatizacion",
+      "png": "png/04-automatizacion.png",
+      "webp": "webp/04-automatizacion.webp",
+      "ancho": 228,
+      "alto": 214,
+      "transparencia": true
+    },
+    {
+      "id": "05-validacion",
+      "concepto": "validacion",
+      "alt": "Robot violeta representando validacion",
+      "png": "png/05-validacion.png",
+      "webp": "webp/05-validacion.webp",
+      "ancho": 252,
+      "alto": 197,
+      "transparencia": true
+    },
+    {
+      "id": "06-exploracion",
+      "concepto": "exploracion",
+      "alt": "Robot violeta representando exploracion",
+      "png": "png/06-exploracion.png",
+      "webp": "webp/06-exploracion.webp",
+      "ancho": 215,
+      "alto": 212,
+      "transparencia": true
+    },
+    {
+      "id": "07-arquitectura",
+      "concepto": "arquitectura",
+      "alt": "Robot violeta representando arquitectura",
+      "png": "png/07-arquitectura.png",
+      "webp": "webp/07-arquitectura.webp",
+      "ancho": 278,
+      "alto": 214,
+      "transparencia": true
+    },
+    {
+      "id": "08-integracion",
+      "concepto": "integracion",
+      "alt": "Robot violeta representando integracion",
+      "png": "png/08-integracion.png",
+      "webp": "webp/08-integracion.webp",
+      "ancho": 316,
+      "alto": 215,
+      "transparencia": true
+    },
+    {
+      "id": "09-crecimiento",
+      "concepto": "crecimiento",
+      "alt": "Robot violeta representando crecimiento",
+      "png": "png/09-crecimiento.png",
+      "webp": "webp/09-crecimiento.webp",
+      "ancho": 314,
+      "alto": 221,
+      "transparencia": true
+    },
+    {
+      "id": "10-optimizacion",
+      "concepto": "optimizacion",
+      "alt": "Robot violeta representando optimizacion",
+      "png": "png/10-optimizacion.png",
+      "webp": "webp/10-optimizacion.webp",
+      "ancho": 268,
+      "alto": 213,
+      "transparencia": true
+    },
+    {
+      "id": "11-planificacion",
+      "concepto": "planificacion",
+      "alt": "Robot violeta representando planificacion",
+      "png": "png/11-planificacion.png",
+      "webp": "webp/11-planificacion.webp",
+      "ancho": 306,
+      "alto": 207,
+      "transparencia": true
+    },
+    {
+      "id": "12-colaboracion",
+      "concepto": "colaboracion",
+      "alt": "Robot violeta representando colaboracion",
+      "png": "png/12-colaboracion.png",
+      "webp": "webp/12-colaboracion.webp",
+      "ancho": 245,
+      "alto": 207,
+      "transparencia": true
+    },
+    {
+      "id": "13-objetivos",
+      "concepto": "objetivos",
+      "alt": "Robot violeta representando objetivos",
+      "png": "png/13-objetivos.png",
+      "webp": "webp/13-objetivos.webp",
+      "ancho": 282,
+      "alto": 210,
+      "transparencia": true
+    },
+    {
+      "id": "14-lanzamiento",
+      "concepto": "lanzamiento",
+      "alt": "Robot violeta representando lanzamiento",
+      "png": "png/14-lanzamiento.png",
+      "webp": "webp/14-lanzamiento.webp",
+      "ancho": 296,
+      "alto": 210,
+      "transparencia": true
+    },
+    {
+      "id": "15-resultados",
+      "concepto": "resultados",
+      "alt": "Robot violeta representando resultados",
+      "png": "png/15-resultados.png",
+      "webp": "webp/15-resultados.webp",
+      "ancho": 271,
+      "alto": 199,
+      "transparencia": true
+    },
+    {
+      "id": "16-seguridad",
+      "concepto": "seguridad",
+      "alt": "Robot violeta representando seguridad",
+      "png": "png/16-seguridad.png",
+      "webp": "webp/16-seguridad.webp",
+      "ancho": 282,
+      "alto": 214,
+      "transparencia": true
+    },
+    {
+      "id": "17-soluciones",
+      "concepto": "soluciones",
+      "alt": "Robot violeta representando soluciones",
+      "png": "png/17-soluciones.png",
+      "webp": "webp/17-soluciones.webp",
+      "ancho": 288,
+      "alto": 209,
+      "transparencia": true
+    },
+    {
+      "id": "18-producto-digital",
+      "concepto": "producto digital",
+      "alt": "Robot violeta representando producto digital",
+      "png": "png/18-producto-digital.png",
+      "webp": "webp/18-producto-digital.webp",
+      "ancho": 320,
+      "alto": 195,
+      "transparencia": true
+    },
+    {
+      "id": "19-sincronizacion",
+      "concepto": "sincronizacion",
+      "alt": "Robot violeta representando sincronizacion",
+      "png": "png/19-sincronizacion.png",
+      "webp": "webp/19-sincronizacion.webp",
+      "ancho": 284,
+      "alto": 197,
+      "transparencia": true
+    },
+    {
+      "id": "20-conversacion",
+      "concepto": "conversacion",
+      "alt": "Robot violeta representando conversacion",
+      "png": "png/20-conversacion.png",
+      "webp": "webp/20-conversacion.webp",
+      "ancho": 270,
+      "alto": 208,
+      "transparencia": true
+    },
+    {
+      "id": "21-datos",
+      "concepto": "datos",
+      "alt": "Robot violeta representando datos",
+      "png": "png/21-datos.png",
+      "webp": "webp/21-datos.webp",
+      "ancho": 276,
+      "alto": 209,
+      "transparencia": true
+    },
+    {
+      "id": "22-flujo-de-tareas",
+      "concepto": "flujo de tareas",
+      "alt": "Robot violeta representando flujo de tareas",
+      "png": "png/22-flujo-de-tareas.png",
+      "webp": "webp/22-flujo-de-tareas.webp",
+      "ancho": 357,
+      "alto": 205,
+      "transparencia": true
+    }
+  ]
+}
