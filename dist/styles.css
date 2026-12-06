@@ -700,6 +700,11 @@ body:has(.cosmic-viewport){isolation:isolate}
 @media(prefers-reduced-motion:reduce){.site-header nav .nav-link{transition:none}}
 .admin-gate-card{width:min(100%,420px);padding:2.5rem 1.5rem;background:transparent;text-align:center}.admin-passcode{display:flex;justify-content:center;gap:.7rem}.admin-passcode input{width:3rem;height:4rem;padding:0;border:1px solid rgba(182,154,255,.62);border-radius:12px;background:rgba(28,21,51,.72);color:var(--ink);font:700 2rem/1 Roboto,Arial,sans-serif;text-align:center;caret-color:var(--violet);transition:border-color .2s ease,transform .2s ease,background .2s ease}.admin-passcode input:focus{border-color:var(--violet);background:#241a43;transform:translateY(-3px)}.admin-gate-error{margin-top:1rem;color:#ffb4c7}.admin-page.admin-locked{background:radial-gradient(circle at 50% 35%,#241a43 0,#100d1f 60%)}
 @media(max-width:520px){.admin-passcode{gap:.35rem}.admin-passcode input{width:2.55rem;height:3.35rem;font-size:1.65rem}}
+/* Global navbar stays visible while the page scrolls. */
+body>.site-header{position:sticky!important;top:0;z-index:60;width:min(100%,var(--content));background:color-mix(in srgb,var(--paper) 88%,transparent)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html{scroll-padding-top:clamp(64px,7vw,88px)}
+@media(max-width:760px){body>.site-header{width:100%;min-height:64px}}
+@media(prefers-reduced-transparency:reduce){body>.site-header{background:var(--paper)!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 /* Profile identity is a reusable two-line lockup at every breakpoint. */
 .bio-profile>p{max-width:none!important}
