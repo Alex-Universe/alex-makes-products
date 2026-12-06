@@ -726,7 +726,12 @@ body>.site-header{width:100%!important;max-width:none;padding-inline:max(2rem,ca
 #approach .approach-carousel li .approach-icon{display:none!important}
 #approach .approach-flow-illustration{display:block;width:72px;height:56px;margin:0 0 1.2rem;object-fit:contain;object-position:left center;filter:drop-shadow(0 8px 14px rgba(102,55,230,.2))}
 #approach .approach-carousel .slider-arrow{display:none!important}
+#approach .approach-header{align-items:start;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:1.5rem}
+#approach .approach-visual{align-self:start;max-width:220px;margin:0;filter:drop-shadow(0 12px 24px rgba(102,55,230,.32))}
+#approach .approach-carousel{margin-top:1.5rem!important}
+#approach .approach-flow-illustration{margin:0 auto 1.2rem;object-position:center;filter:brightness(1.35) saturate(1.35) drop-shadow(0 8px 16px rgba(182,154,255,.42));opacity:1}
 @media(max-width:760px){#approach .approach-carousel{width:90%}#approach .approach-carousel li{flex-basis:220px!important;margin-right:1.25rem!important}}
+@media(max-width:760px){#approach .approach-header{align-items:start;gap:.75rem}#approach .approach-visual{max-width:160px;margin:0 auto;justify-self:center}#approach .approach-carousel{margin-top:1rem!important}}
 @media(max-width:760px){
   body>.site-header{width:100%!important;padding-inline:1rem}
   .site-header:not(.case-header) .menu-toggle{display:none!important}
