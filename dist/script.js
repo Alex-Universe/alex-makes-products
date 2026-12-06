@@ -185,17 +185,31 @@ if (location.pathname === '/' || location.pathname === '/index.html') {
     contactDescription?.remove();
   }
   const approachSteps = document.querySelector('#approach .approach-carousel > ol');
-  if (approachSteps && approachSteps.children.length === 3) {
-    approachSteps.insertAdjacentHTML('beforeend', '<li><span class="approach-icon material-symbols-outlined" aria-hidden="true">bar_chart</span><b>Medimos el impacto</b><span>Combinamos señales de uso, feedback y operación para separar interés de impacto.</span></li><li><span class="approach-icon material-symbols-outlined" aria-hidden="true">autorenew</span><b>Iteramos con evidencia</b><span>Mejoramos la solución, automatizamos lo repetible y definimos el siguiente aprendizaje.</span></li>');
+  const approachCopy = document.querySelector('#approach .approach-copy');
+  if (approachCopy) {
+    approachCopy.innerHTML = '<p class="eyebrow">METODOLOGÍA DE PRODUCTO + IA</p><h2>Un ciclo de aprendizaje para reducir incertidumbre y construir con evidencia.</h2><p class="approach-intro">La metodología conecta estrategia, diseño y tecnología en un proceso continuo: se parte de un problema real, se formula una hipótesis y se la pone a prueba. La IA acelera la exploración y la ejecución, pero las decisiones se sostienen en las señales de uso, negocio y operación.</p>';
   }
-  replaceFlowScenes('#approach .approach-carousel > ol > li', [
-    ['02_descubrimiento', 'Flujo de descubrimiento y escucha'],
-    ['04_organizacion', 'Flujo de organización y foco'],
-    ['12_validacion', 'Flujo de validación y aprendizaje'],
-    ['09_datos', 'Flujo de medición y señales'],
-    ['16_mejora', 'Flujo de iteración y mejora']
-  ]);
-  document.querySelectorAll('#approach .approach-icon').forEach(icon => icon.remove());
+  if (approachSteps && approachSteps.children.length === 3) {
+    approachSteps.insertAdjacentHTML('beforeend', '<li><span class="approach-icon material-symbols-outlined" aria-hidden="true">bar_chart</span><b>Medir</b><span>Combinar señales de uso, feedback y operación para separar interés de impacto.</span></li><li><span class="approach-icon material-symbols-outlined" aria-hidden="true">sync</span><b>Iterar</b><span>Mejorar la solución, automatizar lo repetible y decidir el siguiente aprendizaje.</span></li>');
+  }
+  document.querySelectorAll('#approach .approach-carousel > ol > li .support-illustration').forEach(image => image.remove());
+  const approachIcons = ['groups', 'lightbulb', 'science', 'bar_chart', 'sync'];
+  document.querySelectorAll('#approach .approach-icon').forEach((icon, index) => { icon.textContent = approachIcons[index] || 'auto_awesome'; });
+  const approachContent = [
+    ['Descubrir', 'Entender a las personas, el problema, el contexto operativo y las restricciones reales.'],
+    ['Hipótesis', 'Definir qué cambio puede generar valor, para quién y cómo sabremos si funcionó.'],
+    ['Validar', 'Probar con prototipos, flujos o automatizaciones pequeñas antes de escalar la inversión.'],
+    ['Medir', 'Combinar señales de uso, feedback y operación para separar interés de impacto.'],
+    ['Iterar', 'Mejorar la solución, automatizar lo repetible y decidir el siguiente aprendizaje.']
+  ];
+  document.querySelectorAll('#approach .approach-carousel > ol > li').forEach((step, index) => {
+    const content = approachContent[index];
+    if (!content) return;
+    const title = step.querySelector('b');
+    const description = step.querySelector('span:last-child');
+    if (title) title.textContent = content[0];
+    if (description) description.textContent = content[1];
+  });
   const profileTeaser = document.querySelector('.profile-teaser');
   if (profileTeaser) {
     profileTeaser.id = 'about';
