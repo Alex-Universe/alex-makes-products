@@ -1,0 +1,13 @@
+
+/* Instagram: compact links and click-to-load embeds. */
+.instagram-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;margin:1.5rem 0;list-style:none;align-items:start}
+.instagram-card{background:#1c1533;border-radius:12px;padding:1.25rem;min-width:0}
+.instagram-card h3{margin:0 0 .55rem;font-size:1.15rem}
+.instagram-card summary,.instagram-direct{color:var(--neon-lilac,#b69aff);min-height:44px;line-height:44px}
+.instagram-direct{text-underline-offset:.15em;display:inline-block}
+.instagram-card summary{cursor:pointer}
+.instagram-card p{font-size:.85rem}
+.instagram-card iframe{display:block;width:100%;border:0;background:#fff;border-radius:12px}
+.instagram-follow{display:inline-flex;align-items:center;gap:.55rem;min-height:44px}
+.instagram-section :is(a,summary):focus-visible{outline:2px solid #b69aff;outline-offset:4px;border-radius:3px}
+@media(max-width:1050px){.instagram-grid{grid-template-columns:minmax(0,1fr)}}
