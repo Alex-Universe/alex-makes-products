@@ -96,3 +96,11 @@ Fecha: 3 de diciembre de 2026. Alcance: local.
 - Home y `/sobre-mi` declaran `robots=index, follow`; admin y recursos siguen fuera de indexación.
 - Clarity registra `contact_click`, `contact_started`, `contact_submitted` y `contact_sent`; el formulario de Bolboy también carga el mismo tag en producción.
 - El formulario usa textos guía en nombre, email y mensaje, y elimina la ayuda redundante de WhatsApp.
+
+## Instagram · candidata 0.2.0 · 14/12/2026
+
+- **Objetivo:** conectar el sitio con el canal de Alex Makes Products sin republicar contenido o duplicar imágenes y textos.
+- **Alcance:** icono al perfil en el pie de la home, tres enlaces a los carruseles originales y vista previa optativa de Instagram. No hay nueva ruta, cambios en sitemap o credenciales.
+- **Verificado:** tres enlaces de respaldo presentes, cada vista previa monta un iframe con título accesible solo al abrirla y no crea duplicados al reabrir. Canónica existente preservada.
+- **Pendiente:** verificar que Instagram permita mostrar cada post en el preview de Vercel y revisar anchos móvil/escritorio; el respaldo no depende de que el embed cargue. No se sincronizan nuevas publicaciones: eso requiere configurar [Instagram API con Instagram Login](https://developers.facebook.com/docs/instagram/platform/instagram-api/changelog/) y un token del lado del servidor.
+- **Reversión:** cerrar el PR si no se integra; revertir los commits del PR si se integra luego.
