@@ -9,3 +9,10 @@
 - Consultar el proceso de entrada y los estándares en `docs/entrada.md` y `docs/estandares.md`. Registrar versión y commits según `docs/versionado.md`.
 - Antes de cambiar el diseño, leer `docs/componentes-y-estilos.md` y reutilizar los componentes y la identidad existentes; actualizar el catálogo al cambiar patrones.
 - Registrar evidencias y pendientes de cada fase en `docs/verificacion.md` y mantener actualizados los conocimientos de integración en `docs/airtable.md`.
+
+## Documentación técnica y diagramas
+
+- Usar Mermaid como formato estándar para representar arquitectura, infraestructura, dependencias, flujos de usuario y permisos, estados de requerimientos y secuencias de integración.
+- Incluir el código Mermaid directamente en archivos Markdown (`.md`), dentro de bloques delimitados con `mermaid`. Mantenerlos versionados en Git junto al código; no sustituirlos por capturas ni PNG como fuente de verdad.
+- Incluir el diagrama correspondiente en la documentación de cada MR que modifique un flujo o arquitectura, y actualizarlo en el mismo MR. Mantener visibles los entornos, servicios, dominios, bases de datos, dependencias y estados de aprobación cuando corresponda; distinguir lo planificado de lo verificado.
+- Comprobar que el diagrama renderiza en la vista de GitHub y conservar una descripción textual breve. Exportar SVG/PNG solo cuando el destino no renderice Mermaid o para presentaciones.
